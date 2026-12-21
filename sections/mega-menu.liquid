@@ -1,0 +1,2174 @@
+{%- liquid
+  assign main_menu = linklists[section.settings.menu]
+-%}
+
+{%- style -%}
+        /* ============================================
+           MEGA MENU - SECTION STYLES
+           ============================================ */
+
+        @font-face {
+          font-family: 'Roobert';
+          src: url({{ 'Robert Trial.eot' | asset_url }});
+          src: url({{ 'Robert Trial.eot' | asset_url }}?#iefix) format('embedded-opentype'),
+               url({{ 'Robert Trial.woff2' | asset_url }}) format('woff2'),
+               url({{ 'Robert Trial.woff' | asset_url }}) format('woff'),
+               url({{ 'Robert Trial.ttf' | asset_url }}) format('truetype'),
+               url({{ 'Robert Trial.svg' | asset_url }}#Roobert) format('svg');
+          font-weight: 400;
+          font-style: normal;
+          font-display: swap;
+        }
+
+        .mega-menu-section {
+          position: relative;
+          width: 100%;
+          background: #fff;
+          border-top: 1px solid #e5e5e5;
+          font-family: 'Montserrat', sans-serif;
+          overflow: visible;
+        }
+
+        @media screen and (max-width: 989px) {
+          .mega-menu-section {
+            border-top: none;
+          }
+        }
+
+        /* ---------- LOGO ---------- */
+        .mega-menu__logo {
+          display: flex;
+          align-items: center;
+          padding: 0 24px;
+          flex-shrink: 0;
+        }
+
+        .mega-menu__logo img {
+          max-width: 140px;
+          max-height: 40px;
+          width: auto;
+          height: auto;
+          object-fit: contain;
+        }
+
+        /* ---------- TABS ---------- */
+        .mega-menu__tabs {
+          display: flex;
+          align-items: center;
+          gap: 0;
+          border-bottom: 2px solid #e5e5e5;
+          background: #fff;
+        }
+
+        .mega-menu__tabs-list {
+          display: flex;
+          justify-content: center;
+          flex: 1;
+          gap: 0;
+        }
+
+        .mega-menu__tab {
+          position: relative;
+          padding: 18px 15px;
+          font-size: 16px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          color: #333;
+          background: none;
+          border: none;
+          cursor: pointer;
+          transition: color 0.2s ease;
+          white-space: nowrap;
+          text-decoration: none;
+        }
+
+        .mega-menu__tab::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: transparent;
+          transition: background 0.2s ease;
+        }
+
+        .mega-menu__tab:hover {
+          color: #0083C1;
+        }
+
+        .mega-menu__tab--active {
+          color: #000;
+        }
+
+        /* 1. Ensure tab (button and <a>) position is relative */
+  .mega-menu__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* 2. Hover state for all tabs (including Membership link) */
+  .mega-menu__tab:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; /* Border-bottom ke sath match karne ke liye */
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #0083C1; /* Aapka blue color */
+    transition: background 0.2s ease;
+  }
+
+  /* 3. Membership link (<a> tag) specific fix */
+  a.mega-menu__tab {
+    text-decoration: none;
+    /* Agar line alignment out ho rahi ho to height check karein */
+    height: 100%;
+  }
+
+    /* Membership ya single links ke liye specific style */
+    a.mega-menu__tab {
+      display: inline-block; /* Taake border poori width pe aaye */
+      text-decoration: none;
+    }
+
+        /* ---------- HEADER ICONS ---------- */
+        .mega-menu__icons {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          padding: 0 20px;
+          flex-shrink: 0;
+        }
+
+        .mega-menu__icon-btn {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 42px;
+          height: 42px;
+          border-radius: 8px;
+          background: none;
+          border: none;
+          cursor: pointer;
+          text-decoration: none;
+          transition: background 0.2s ease;
+          color: #1a1a2e;
+        }
+
+        .mega-menu__icon-btn:hover {
+          background: #EFF8FB;
+        }
+
+        .mega-menu__icon-btn svg {
+          width: 22px;
+          height: 22px;
+          stroke: #1a1a2e;
+          fill: none;
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+
+        /* Cart badge */
+        .mega-menu__cart-badge {
+          position: absolute;
+          top: 4px;
+          right: 4px;
+          background: #e91e8c;
+          color: #fff;
+          font-size: 10px;
+          font-weight: 700;
+          font-family: 'Montserrat', sans-serif;
+          min-width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 3px;
+          line-height: 1;
+          pointer-events: none;
+        }
+
+        /* ---------- CALL POPUP ---------- */
+        .mega-menu__call-wrapper {
+          position: relative;
+        }
+
+        .mega-menu__call-popup {
+          position: absolute;
+          top: calc(100% + 10px);
+          right: 0;
+          background: #fff;
+          border: 1px solid #e5e5e5;
+          border-radius: 12px;
+          padding: 24px 28px;
+          min-width: 300px;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-8px);
+          transition: all 0.2s ease;
+          z-index: 9999;
+          pointer-events: none;
+        }
+
+        .mega-menu__call-wrapper:hover .mega-menu__call-popup,
+        .mega-menu__call-popup:hover {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        .mega-menu__call-popup-title {
+          font-size: 18px;
+          font-weight: 700;
+          color: #1a1a2e;
+          text-align: right;
+          margin: 0 0 4px;
+          font-family: 'Montserrat', sans-serif;
+        }
+
+        .mega-menu__call-popup-subtitle {
+          font-size: 13px;
+          font-weight: 400;
+          color: #666;
+          text-align: right;
+          margin: 0 0 16px;
+          font-family: 'Montserrat', sans-serif;
+        }
+
+        .mega-menu__call-popup-divider {
+          border: none;
+          border-top: 1px solid #e5e5e5;
+          margin: 12px 0;
+        }
+
+        .mega-menu__call-popup-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 0;
+        }
+
+        .mega-menu__call-popup-label {
+          font-size: 14px;
+          font-weight: 600;
+          color: #1a1a2e;
+          font-family: 'Montserrat', sans-serif;
+        }
+
+        .mega-menu__call-popup-number {
+          font-size: 17px;
+          font-weight: 700;
+          color: #0083C1;
+          text-decoration: none;
+          font-family: 'Montserrat', sans-serif;
+          transition: color 0.2s ease;
+        }
+
+        .mega-menu__call-popup-number:hover {
+          color: #005f8e;
+        }
+
+        /* ---------- PANELS ---------- */
+        .mega-menu__panel {
+          display: none;
+        }
+
+        .mega-menu__panel--active {
+          display: block;
+        }
+
+        .mega-menu__layout {
+          display: flex;
+          min-height: 540px;
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        .mega-menu__sidebar {
+          width: 220px;
+          min-width: 220px;
+          background: #f8f8f8;
+          padding: 8px 0;
+          border-right: 1px solid #e8e8e8;
+        }
+
+        .mega-menu__category {
+          display: block;
+          padding: 12px 24px;
+          font-size: 15px;
+          font-weight: 400;
+          color: #0083C1;
+          text-decoration: none;
+          border-left: 3px solid transparent;
+          transition: all 0.15s ease;
+          cursor: pointer;
+        }
+
+        .mega-menu__category:hover,
+        .mega-menu__category--active {
+          background: #eff8fb;
+          color: #0083C1;
+          font-weight: 700;
+          border-left-color: #0083C1;
+        }
+
+        /* ---------- PRODUCTS WRAPPER ---------- */
+        .mega-menu__products-wrapper {
+          flex: 1;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .mega-menu__products {
+          display: none;
+          flex-direction: column;
+          height: 100%;
+        }
+
+        .mega-menu__products--active {
+          display: flex;
+        }
+
+        /* ---------- PRODUCT GRID ---------- */
+        .mega-menu__products-grid {
+          display: flex;
+          padding: 24px 24px 16px;
+          overflow-x: auto;
+          flex: 1;
+          align-items: flex-start;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: thin;
+          column-gap: 20px;
+        }
+
+        .mega-menu__products-grid::-webkit-scrollbar {
+          height: 6px;
+        }
+
+        .mega-menu__products-grid::-webkit-scrollbar-track {
+          background: #f0f0f0;
+          border-radius: 3px;
+        }
+
+        .mega-menu__products-grid::-webkit-scrollbar-thumb {
+          background: #ccc;
+          border-radius: 3px;
+        }
+
+        /* ---------- PRODUCT CARD ---------- */
+        .mega-menu__card {
+          flex: 0 0 270px;
+        }
+
+        .mega-menu__card-link {
+          text-decoration: none;
+          display: block;
+          height: 100%;
+        }
+
+        .mega-menu__card-inner {
+          position: relative;
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          border-radius: 12px;
+          overflow: visible;
+          min-height: 415px;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .mega-menu__card--odd .mega-menu__card-inner,
+        .mega-menu__card--even .mega-menu__card-inner {
+          {%- if section.settings.desktop_card_bg -%}
+            background-image: url('{{ section.settings.desktop_card_bg | image_url: width: 800 }}');
+          {%- else -%}
+            background-image: url({{ 'bg.svg' | asset_url }});
+          {%- endif -%}
+        }
+
+        .mega-menu__card-link:hover {
+          text-decoration: none;
+        }
+
+        .mega-menu__card-image {
+          position: relative;
+          width: 100%;
+          height: 220px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 16px 16px 0;
+          overflow: visible;
+        }
+
+        .mega-menu__card-image img {
+          max-width: 80%;
+          max-height: 190px;
+          width: auto;
+          height: auto;
+          object-fit: contain;
+          transition: transform 0.25s ease;
+        }
+
+        .mega-menu__card-link:hover .mega-menu__card-image img {
+          transform: scale(1.05);
+        }
+
+        .mega-menu__card-info {
+          padding: 12px 20px 0;
+          color: #fff;
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+        }
+
+        .mega-menu__card-title {
+          font-size: 14px;
+          font-weight: 700;
+          text-transform: uppercase;
+          line-height: 1.3;
+          margin: 0 0 6px;
+          color: #000;
+          letter-spacing: 0.3px;
+        }
+
+        .mega-menu__card-desc {
+          font-size: 12px;
+          font-weight: 400;
+          line-height: 1.4;
+          margin: 0 0 8px;
+          color: rgba(0, 0, 0, 0.9);
+          min-height: 35px;
+        }
+
+        .mega-menu__card-price {
+          font-size: 13px;
+          font-weight: 700;
+          margin: 0 0 2px;
+          color: #000;
+        }
+
+        .mega-menu__card-save {
+          font-size: 11px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.3px;
+          margin: 0 0 12px;
+          color: rgba(0, 0, 0, 0.9);
+        }
+
+        .mega-menu__card-cta {
+          font-size: 11px;
+          font-weight: 700;
+          text-transform: uppercase;
+          text-decoration: underline;
+          text-underline-offset: 2px;
+          color: #000;
+          margin: 5px 0 4px;
+          letter-spacing: 0.3px;
+        }
+
+        .mega-menu__card-learn {
+          font-size: 11px;
+          font-weight: 600;
+          color: rgba(0, 0, 0, 0.85);
+          margin: 4px 0 0;
+          text-decoration: underline;
+          text-underline-offset: 2px;
+        }
+
+        /* ---------- CUSTOM CARDS (Membership etc.) ---------- */
+        .mega-menu__custom-grid {
+          display: flex;
+          gap: 40px;
+          padding: 40px 40px 24px;
+          flex: 1;
+          align-items: flex-start;
+          justify-content: center;
+        }
+
+        .mega-menu__custom-card {
+          flex: 0 0 260px;
+          max-width: 260px;
+          text-align: center;
+        }
+
+        .mega-menu__custom-card-link {
+          text-decoration: none;
+          display: block;
+        }
+
+        .mega-menu__custom-card-link:hover {
+          text-decoration: none;
+        }
+
+        .mega-menu__custom-card-image {
+          width: 100%;
+          border-radius: 8px;
+          overflow: hidden;
+          margin-bottom: 12px;
+        }
+
+        .mega-menu__custom-card-image img {
+          width: 100%;
+          height: auto;
+          display: block;
+          object-fit: cover;
+          transition: transform 0.25s ease;
+        }
+
+        .mega-menu__custom-card-link:hover .mega-menu__custom-card-image img {
+          transform: scale(1.03);
+        }
+
+        .mega-menu__custom-card-title {
+          font-size: 14px;
+          font-weight: 400;
+          color: #333;
+          margin: 0;
+          line-height: 1.4;
+        }
+
+        /* Mobile custom cards */
+        .mega-menu__mobile-custom-grid {
+          padding: 8px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .mega-menu__mobile-custom-card {
+          text-align: center;
+        }
+
+        .mega-menu__mobile-custom-card a {
+          text-decoration: none;
+          display: block;
+        }
+
+        .mega-menu__mobile-custom-card-image {
+          width: 100%;
+          border-radius: 8px;
+          overflow: hidden;
+          margin-bottom: 8px;
+        }
+
+        .mega-menu__mobile-custom-card-image img {
+          width: 100%;
+          height: auto;
+          display: block;
+          object-fit: cover;
+        }
+
+        .mega-menu__mobile-custom-card-title {
+          font-size: 13px;
+          font-weight: 400;
+          color: #333;
+          margin: 0;
+        }
+
+        /* ---------- SHOP ALL ---------- */
+        .mega-menu__shop-all {
+          padding: 12px 24px 20px;
+          border-top: 1px solid #e8e8e8;
+        }
+
+        .mega-menu__shop-all a {
+          font-size: 14px;
+          font-weight: 700;
+          text-transform: uppercase;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          color: #000;
+          letter-spacing: 0.5px;
+          transition: color 0.2s ease;
+          display: flex;
+          align-items: center;
+        }
+
+        .mega-menu__shop-all a:hover {
+          color: #0083C1;
+        }
+
+        /* ---------- EMPTY STATE ---------- */
+        .mega-menu__empty {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 60px 24px;
+          color: #999;
+          font-size: 14px;
+        }
+
+        /* ---------- RESPONSIVE - DESKTOP ---------- */
+        @media screen and (min-width: 990px) and (max-width: 1199px) {
+          .mega-menu__tab {
+            padding: 14px 20px;
+            font-size: 14px;
+          }
+
+          .mega-menu__sidebar {
+            width: 190px;
+            min-width: 190px;
+          }
+        }
+
+        @media screen and (min-width: 1200px) and (max-width: 1439px) {
+          .mega-menu__tab {
+            padding: 16px 28px;
+            font-size: 15px;
+          }
+        }
+
+        /* Hide desktop parts on mobile */
+        @media screen and (max-width: 989px) {
+          .mega-menu__tabs,
+          .mega-menu__panel {
+            display: none !important;
+          }
+        }
+
+        /* Hide mobile parts on desktop */
+        @media screen and (min-width: 990px) {
+          .mega-menu__mobile-drawer {
+            display: none !important;
+          }
+        }
+
+        /* ============================================
+           MOBILE MEGA MENU
+           ============================================ */
+
+        .mega-menu-wrapper {
+          overflow: visible !important;
+        }
+
+        .mega-menu__mobile-drawer {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 10000;
+          background: #fff;
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+          font-family: 'Montserrat', sans-serif;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+
+        .mega-menu__mobile-drawer--open {
+          transform: translateX(0);
+        }
+
+        .mega-menu__mobile-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 16px 20px;
+          border-bottom: 1px solid #e5e5e5;
+          min-height: 60px;
+        }
+
+        .mega-menu__mobile-header-left {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          cursor: pointer;
+        }
+
+        .mega-menu__mobile-back {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 4px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .mega-menu__mobile-back svg {
+          width: 20px;
+          height: 20px;
+          stroke: #000;
+          stroke-width: 2;
+          fill: none;
+        }
+
+        .mega-menu__mobile-level-title {
+          font-size: 16px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          color: #000;
+        }
+
+        .mega-menu__mobile-logo {
+          max-width: 120px;
+          height: auto;
+        }
+
+        .mega-menu__mobile-close {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 4px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .mega-menu__mobile-close svg {
+          width: 22px;
+          height: 22px;
+          stroke: #000;
+          stroke-width: 2;
+          fill: none;
+        }
+
+        .mega-menu__mobile-body {
+          flex: 1;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          position: relative;
+        }
+
+        .mega-menu__mobile-level {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          overflow-y: auto;
+          padding: 8px 0;
+          transform: translateX(100%);
+          transition: transform 0.3s ease;
+          background: #fff;
+        }
+
+        .mega-menu__mobile-level--active {
+          transform: translateX(0);
+        }
+
+        .mega-menu__mobile-level-1 {
+          transform: translateX(0);
+        }
+
+        .mega-menu__mobile-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 14px 20px;
+          font-size: 15px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          color: #000;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          cursor: pointer;
+          background: none;
+          border: none;
+          width: 100%;
+          text-align: left;
+          font-family: 'Montserrat', sans-serif;
+        }
+
+        .mega-menu__mobile-item svg {
+          width: 16px;
+          height: 16px;
+          stroke: #000;
+          stroke-width: 2.5;
+          fill: none;
+          flex-shrink: 0;
+        }
+
+        .mega-menu__mobile-item--parent {
+          text-decoration: none;
+          flex-direction: row-reverse;
+          justify-content: flex-end;
+          gap: 8px;
+          font-weight: 700;
+          text-transform: uppercase;
+        }
+
+        .mega-menu__mobile-item--parent svg {
+          transform: rotate(180deg);
+        }
+
+        .mega-menu__mobile-shop-all {
+          padding: 14px 20px;
+        }
+
+        .mega-menu__mobile-shop-all a {
+          font-size: 13px;
+          font-weight: 700;
+          text-transform: uppercase;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          color: #000;
+          letter-spacing: 0.3px;
+
+          display: inline-flex;
+          align-items: center;
+          white-space: nowrap;
+        }
+
+        .mega-menu__mobile-shop-all a svg {
+          margin-left: 6px;
+          flex-shrink: 0;
+        }
+
+        .mega-menu__mobile-products {
+          padding: 0 16px 80px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .mega-menu__mobile-card {
+          display: block;
+          text-decoration: none;
+          min-height: 130px;
+          width: 100%;
+        }
+
+        .mega-menu__mobile-card-inner {
+          display: flex;
+          align-items: center;
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          min-height: 130px;
+          width: 100%;
+          overflow: hidden;
+          padding: 25px 12px;
+          gap: 12px;
+          box-sizing: border-box;
+          border-radius: 8px;
+        }
+
+        .mega-menu__mobile-card--odd .mega-menu__mobile-card-inner,
+        .mega-menu__mobile-card--even .mega-menu__mobile-card-inner {
+          {%- if section.settings.mobile_card_bg -%}
+            background-image: url('{{ section.settings.mobile_card_bg | image_url: width: 600 }}');
+          {%- else -%}
+            background-image: url({{ 'mbg.svg' | asset_url }});
+          {%- endif -%}
+        }
+
+        .mega-menu__mobile-card-image {
+          flex: 0 0 100px;
+          width: 100px;
+          height: 90px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .mega-menu__mobile-card-image img {
+          max-width: 100%;
+          max-height: 90px;
+          width: auto;
+          height: auto;
+          object-fit: contain;
+        }
+
+        .mega-menu__mobile-card-info {
+          flex: 1;
+          color: #000;
+          min-width: 0;
+        }
+
+        .mega-menu__mobile-card-title {
+          font-size: 13px;
+          font-weight: 700;
+          text-transform: uppercase;
+          line-height: 1.3;
+          margin: 0 0 2px;
+          color: #000;
+        }
+
+        .mega-menu__mobile-card-desc {
+          font-size: 11px;
+          font-weight: 400;
+          line-height: 1.3;
+          margin: 0 0 6px;
+          color: rgba(0, 0, 0, 0.9);
+        }
+
+        .mega-menu__mobile-card-price {
+          font-size: 12px;
+          font-weight: 700;
+          margin: 0 0 1px;
+          color: #000;
+        }
+
+        .mega-menu__mobile-card-save {
+          font-size: 10px;
+          font-weight: 600;
+          text-transform: uppercase;
+          margin: 0 0 6px;
+          color: rgba(0, 0, 0, 0.9);
+        }
+
+        .mega-menu__mobile-card-links {
+          display: flex;
+          gap: 12px;
+          align-items: center;
+        }
+
+        .mega-menu__mobile-card-links span {
+          font-size: 10px;
+          font-weight: 700;
+          text-transform: uppercase;
+          text-decoration: underline;
+          text-underline-offset: 2px;
+          color: #000;
+        }
+        /* ---------- MOBILE TOP BAR ---------- */
+      .mega-menu__mobile-topbar {
+        display: none;
+      }
+
+      @media screen and (max-width: 989px) {
+        .mega-menu__mobile-topbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 12px 16px;
+          background: #fff;
+          border-bottom: 1px solid #e5e5e5;
+          min-height: 60px;
+        }
+
+        .mega-menu__mobile-topbar-logo img {
+          max-width: 120px;
+          height: auto;
+          display: block;
+        }
+
+        .mega-menu__mobile-topbar-icons {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .mega-menu__mobile-topbar-btn {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          background: none;
+          border: none;
+          cursor: pointer;
+          text-decoration: none;
+          border-radius: 8px;
+          color: #1a1a2e;
+          transition: background 0.2s ease;
+        }
+
+        .mega-menu__mobile-topbar-btn:hover {
+          background: #EFF8FB;
+        }
+
+        .mega-menu__mobile-topbar-btn svg {
+          width: 22px;
+          height: 22px;
+          stroke: #1a1a2e;
+          fill: none;
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+
+        .mega-menu__mobile-topbar-badge {
+          position: absolute;
+          top: 4px;
+          right: 4px;
+          background: #e91e8c;
+          color: #fff;
+          font-size: 10px;
+          font-weight: 700;
+          min-width: 17px;
+          height: 17px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 3px;
+          line-height: 1;
+          pointer-events: none;
+          font-family: 'Montserrat', sans-serif;
+        }
+      }
+{%- endstyle -%}
+
+<div class="mega-menu-section" data-section-id="{{ section.id }}" data-section-type="mega-menu">
+  <!-- Tabs (Desktop Header) -->
+  <nav class="mega-menu__tabs" role="tablist" aria-label="Product categories">
+    <!-- LEFT: Logo -->
+    {%- if section.settings.logo != blank -%}
+      <div class="mega-menu__logo">
+        <a href="/">
+          <img
+            src="{{ section.settings.logo | image_url: width: 280 }}"
+            alt="{{ shop.name | escape }}"
+            width="140"
+            height="40"
+            loading="eager"
+          >
+        </a>
+      </div>
+    {%- endif -%}
+
+    <!-- CENTER: Menu Tabs -->
+    <div class="mega-menu__tabs-list">
+      {%- for link in main_menu.links -%}
+        {%- assign tab_has_content = false -%}
+        {%- if link.links.size > 0 -%}
+          {%- assign tab_has_content = true -%}
+        {%- elsif link.type == 'collection_link' and link.object != blank -%}
+          {%- assign tab_has_content = true -%}
+        {%- else -%}
+          {%- assign tab_link_title_down = link.title | downcase | strip -%}
+          {%- for block in section.blocks -%}
+            {%- assign tab_block_target_down = block.settings.target_menu_item | downcase | strip -%}
+            {%- if block.type == 'custom_card' and tab_block_target_down == tab_link_title_down -%}
+              {%- assign tab_has_content = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if tab_has_content -%}
+          <button
+            class="mega-menu__tab"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="mega-panel-{{ forloop.index0 }}"
+            id="mega-tab-{{ forloop.index0 }}"
+            data-tab-index="{{ forloop.index0 }}"
+            type="button"
+          >
+            {{- link.title -}}
+          </button>
+        {%- else -%}
+          <a
+            href="{{ link.url }}"
+            class="mega-menu__tab"
+            id="mega-tab-{{ forloop.index0 }}"
+          >
+            {{- link.title -}}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- RIGHT: Icons -->
+    <div class="mega-menu__icons">
+      <!-- Search Icon -->
+      {%- if section.settings.show_search -%}
+        <a href="/search" class="mega-menu__icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </a>
+      {%- endif -%}
+
+      <!-- Call Icon with Popup -->
+      {%- if section.settings.show_call -%}
+        <div class="mega-menu__call-wrapper">
+          <button class="mega-menu__icon-btn" aria-label="Contact us" type="button">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.01z"/>
+            </svg>
+          </button>
+          <!-- Popup -->
+          <div class="mega-menu__call-popup" role="tooltip">
+            <p class="mega-menu__call-popup-title">Need some help?</p>
+            <p class="mega-menu__call-popup-subtitle">Connect with your Customer Care Team</p>
+            <hr class="mega-menu__call-popup-divider">
+            {%- if section.settings.sales_label != blank or section.settings.sales_number != blank -%}
+              <div class="mega-menu__call-popup-row">
+                <span class="mega-menu__call-popup-label">{{ section.settings.sales_label | default: 'Sales' }}</span>
+                <a
+                  href="tel:{{ section.settings.sales_number | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}"
+                  class="mega-menu__call-popup-number"
+                >
+                  {{- section.settings.sales_number -}}
+                </a>
+              </div>
+              <hr class="mega-menu__call-popup-divider">
+            {%- endif -%}
+            {%- if section.settings.support_label != blank or section.settings.support_number != blank -%}
+              <div class="mega-menu__call-popup-row">
+                <span class="mega-menu__call-popup-label">
+                  {{- section.settings.support_label | default: 'Customer Service' -}}
+                </span>
+                <a
+                  href="tel:{{ section.settings.support_number | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}"
+                  class="mega-menu__call-popup-number"
+                >
+                  {{- section.settings.support_number -}}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Cart Icon -->
+      {%- if section.settings.show_cart -%}
+        <a href="/cart" class="mega-menu__icon-btn" aria-label="Cart" style="position:relative;">
+          <svg viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="mega-menu__cart-badge" id="mega-menu-cart-count">{{ cart.item_count }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mega-menu__mobile-drawer" aria-hidden="true">
+    <div class="mega-menu__mobile-header">
+      <div class="mega-menu__mobile-header-left">
+        <button class="mega-menu__mobile-back" type="button" style="display:none;" aria-label="Go back">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <span class="mega-menu__mobile-level-title" style="display:none;"></span>
+        {%- if section.settings.mobile_logo != blank -%}
+          <img
+            class="mega-menu__mobile-logo"
+            src="{{ section.settings.mobile_logo | image_url: width: 240 }}"
+            alt="{{ shop.name | escape }}"
+            width="120"
+          >
+        {%- else -%}
+          <img
+            class="mega-menu__mobile-logo"
+            src="{{ 'echelon-logo-new.svg' | asset_url }}"
+            alt="{{ shop.name | escape }}"
+            width="120"
+          >
+        {%- endif -%}
+      </div>
+      <button class="mega-menu__mobile-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mega-menu__mobile-body">
+      <!-- Level 1: Main menu items -->
+      <div
+        class="mega-menu__mobile-level mega-menu__mobile-level-1 mega-menu__mobile-level--active"
+        data-mobile-level="1"
+      >
+        {%- for link in main_menu.links -%}
+          {%- if link.links != blank -%}
+            <button class="mega-menu__mobile-item" data-mobile-target="{{ forloop.index0 }}" type="button">
+              {{ link.title }}
+              <svg viewBox="0 0 24 24">
+                <polyline points="9 6 15 12 9 18"/>
+              </svg>
+            </button>
+          {%- elsif link.type == 'collection_link' and link.object != blank -%}
+            <button class="mega-menu__mobile-item" data-mobile-target="{{ forloop.index0 }}" type="button">
+              {{ link.title }}
+              <svg viewBox="0 0 24 24">
+                <polyline points="9 6 15 12 9 18"/>
+              </svg>
+            </button>
+          {%- else -%}
+            {%- assign mobile_link_has_custom = false -%}
+            {%- assign mobile_link_title_down = link.title | downcase | strip -%}
+            {%- for block in section.blocks -%}
+              {%- assign mobile_block_target_down = block.settings.target_menu_item | downcase | strip -%}
+              {%- if block.type == 'custom_card' and mobile_block_target_down == mobile_link_title_down -%}
+                {%- assign mobile_link_has_custom = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if mobile_link_has_custom -%}
+              <button class="mega-menu__mobile-item" data-mobile-target="{{ forloop.index0 }}" type="button">
+                {{ link.title }}
+                <svg viewBox="0 0 24 24">
+                  <polyline points="9 6 15 12 9 18"/>
+                </svg>
+              </button>
+            {%- else -%}
+              <a href="{{ link.url }}" class="mega-menu__mobile-item">
+                {{ link.title }}
+                <svg viewBox="0 0 24 24">
+                  <polyline points="9 6 15 12 9 18"/>
+                </svg>
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- Level 2 -->
+      {%- for link in main_menu.links -%}
+        {%- assign has_mobile_custom = false -%}
+        {%- assign link_title_mobile = link.title | downcase | strip -%}
+        {%- for block in section.blocks -%}
+          {%- assign block_target_mobile = block.settings.target_menu_item | downcase | strip -%}
+          {%- if block.type == 'custom_card' and block_target_mobile == link_title_mobile -%}
+            {%- assign has_mobile_custom = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        <div
+          class="mega-menu__mobile-level"
+          data-mobile-level="2"
+          data-mobile-parent="{{ forloop.index0 }}"
+          data-mobile-title="{{ link.title }}"
+        >
+          <button
+            class="mega-menu__mobile-item mega-menu__mobile-item--parent"
+            data-mobile-collapse="{{ forloop.index0 }}"
+            type="button"
+          >
+            {{ link.title }}
+            <svg viewBox="0 0 24 24">
+              <polyline points="9 6 15 12 9 18"/>
+            </svg>
+          </button>
+
+          {%- if has_mobile_custom -%}
+            <div class="mega-menu__mobile-custom-grid">
+              {%- for block in section.blocks -%}
+                {%- assign block_target_mobile = block.settings.target_menu_item | downcase | strip -%}
+                {%- if block.type == 'custom_card' and block_target_mobile == link_title_mobile -%}
+                  <div class="mega-menu__mobile-custom-card" {{ block.shopify_attributes }}>
+                    <a href="{{ block.settings.link }}">
+                      {%- if block.settings.image != blank -%}
+                        <div class="mega-menu__mobile-custom-card-image">
+                          <img
+                            src="{{ block.settings.image | image_url: width: 400 }}"
+                            alt="{{ block.settings.title | escape }}"
+                            loading="lazy"
+                            width="400"
+                            height="280"
+                          >
+                        </div>
+                      {%- endif -%}
+                      {%- if block.settings.title != blank -%}
+                        <p class="mega-menu__mobile-custom-card-title">{{ block.settings.title }}</p>
+                      {%- endif -%}
+                    </a>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- elsif link.links.size == 0 and link.type == 'collection_link' and link.object != blank -%}
+            {%- assign direct_collection_mobile = link.object -%}
+            <div class="mega-menu__mobile-shop-all">
+              <a href="{{ link.url }}"
+                >SHOP ALL {{ link.title | upcase }}
+                <svg
+                  viewBox="0 0 24 24"
+                  style="width:16px;height:16px;vertical-align:middle;margin-left:4px;stroke:currentColor;fill:none;stroke-width:2.5;"
+                >
+                  <polyline points="9 6 15 12 9 18"/>
+                </svg>
+              </a>
+            </div>
+            <div class="mega-menu__mobile-products">
+              {%- for product in direct_collection_mobile.products limit: section.settings.products_limit -%}
+                {%- assign savings = product.compare_at_price | minus: product.price -%}
+                <a
+                  href="{{ product.url }}"
+                  class="mega-menu__mobile-card {% cycle 'mobile-card-bg': 'mega-menu__mobile-card--odd', 'mega-menu__mobile-card--even' %}"
+                >
+                  <div class="mega-menu__mobile-card-inner">
+                    <div class="mega-menu__mobile-card-image">
+                      <img
+                        src="{{ product.featured_image | image_url: width: 200 }}"
+                        alt="{{ product.title | escape }}"
+                        loading="lazy"
+                        width="200"
+                        height="200"
+                      >
+                    </div>
+                    <div class="mega-menu__mobile-card-info">
+                      <p class="mega-menu__mobile-card-title">{{ product.title }}</p>
+                      {%- if product.metafields.custom.short_description != blank -%}
+                        <p class="mega-menu__mobile-card-desc">{{ product.metafields.custom.short_description }}</p>
+                      {%- elsif product.metafields.descriptors.subtitle != blank -%}
+                        <p class="mega-menu__mobile-card-desc">{{ product.metafields.descriptors.subtitle }}</p>
+                      {%- endif -%}
+                      <p class="mega-menu__mobile-card-price">Starting at {{ product.price | money }}</p>
+                      {%- if product.compare_at_price > product.price -%}
+                        <p class="mega-menu__mobile-card-save">SAVE UP TO {{ savings | money }}</p>
+                      {%- endif -%}
+                      <div class="mega-menu__mobile-card-links">
+                        <span>SHOP {{ product.title | upcase }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            {%- for sublink in link.links -%}
+              {%- unless sublink.title contains 'Compare All' or sublink.title contains 'Learn More' -%}
+                {%- if sublink.links != blank -%}
+                  <button
+                    class="mega-menu__mobile-item"
+                    data-mobile-sub-target="{{ forloop.parentloop.index0 }}-{{ forloop.index0 }}"
+                    data-mobile-sub-title="{{ sublink.title }}"
+                    type="button"
+                  >
+                    {{ sublink.title }}
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="9 6 15 12 9 18"/>
+                    </svg>
+                  </button>
+                {%- else -%}
+                  <a href="{{ sublink.url }}" class="mega-menu__mobile-item">
+                    {{- sublink.title }}
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="9 6 15 12 9 18"/>
+                    </svg>
+                  </a>
+                {%- endif -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+
+      <!-- Level 3 -->
+      {%- for link in main_menu.links -%}
+        {%- for sublink in link.links -%}
+          {%- unless sublink.title contains 'Compare All' or sublink.title contains 'Learn More' -%}
+            <div
+              class="mega-menu__mobile-level"
+              data-mobile-level="3"
+              data-mobile-sub-parent="{{ forloop.parentloop.index0 }}-{{ forloop.index0 }}"
+              data-mobile-title="{{ sublink.title }}"
+            >
+              <div class="mega-menu__mobile-shop-all">
+                <a href="{{ sublink.url }}"
+                  >SHOP ALL {{ sublink.title | upcase }}
+                  <svg
+                    viewBox="0 0 24 24"
+                    style="width:16px;height:16px;vertical-align:middle;margin-left:4px;stroke:currentColor;fill:none;stroke-width:2.5;"
+                  >
+                    <polyline points="9 6 15 12 9 18"/>
+                  </svg>
+                </a>
+              </div>
+              <div class="mega-menu__mobile-products">
+                {%- for productLink in sublink.links -%}
+                  {%- unless productLink.title contains 'Compare' or productLink.title contains 'Shop All' -%}
+                    {%- assign product = productLink.object -%}
+                    {%- if product != blank -%}
+                      {%- assign savings = product.compare_at_price | minus: product.price -%}
+                      <a
+                        href="{{ product.url }}"
+                        class="mega-menu__mobile-card {% cycle 'mobile-card-bg': 'mega-menu__mobile-card--odd', 'mega-menu__mobile-card--even' %}"
+                      >
+                        <div class="mega-menu__mobile-card-inner">
+                          <div class="mega-menu__mobile-card-image">
+                            <img
+                              src="{{ product.featured_image | image_url: width: 200 }}"
+                              alt="{{ product.title | escape }}"
+                              loading="lazy"
+                              width="200"
+                              height="200"
+                            >
+                          </div>
+                          <div class="mega-menu__mobile-card-info">
+                            <p class="mega-menu__mobile-card-title">{{ productLink.title }}</p>
+                            {%- if product.title != blank -%}
+                              <p class="mega-menu__mobile-card-desc">{{ product.title }}</p>
+                            {%- elsif product.metafields.descriptors.subtitle != blank -%}
+                              <p class="mega-menu__mobile-card-desc">{{ product.metafields.descriptors.subtitle }}</p>
+                            {%- endif -%}
+                            <p class="mega-menu__mobile-card-price">Starting at {{ product.price | money }}</p>
+                            {%- if product.compare_at_price > product.price -%}
+                              <p class="mega-menu__mobile-card-save">SAVE UP TO {{ savings | money }}</p>
+                            {%- endif -%}
+                            <div class="mega-menu__mobile-card-links">
+                              <span>SHOP {{ productLink.title | upcase }}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+                    {%- endif -%}
+                  {%- endunless -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <!-- Desktop Panels -->
+  {%- for link in main_menu.links -%}
+    {%- assign has_custom_blocks = false -%}
+    {%- assign link_title_down = link.title | downcase | strip -%}
+    {%- for block in section.blocks -%}
+      {%- assign block_target_down = block.settings.target_menu_item | downcase | strip -%}
+      {%- if block.type == 'custom_card' and block_target_down == link_title_down -%}
+        {%- assign has_custom_blocks = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div
+      class="mega-menu__panel"
+      role="tabpanel"
+      id="mega-panel-{{ forloop.index0 }}"
+      aria-labelledby="mega-tab-{{ forloop.index0 }}"
+      data-panel-index="{{ forloop.index0 }}"
+    >
+      {%- assign is_direct_collection = false -%}
+      {%- if link.links.size == 0 and link.type == 'collection_link' and link.object != blank -%}
+        {%- assign is_direct_collection = true -%}
+      {%- endif -%}
+
+      <div class="mega-menu__layout">
+        {%- unless is_direct_collection -%}
+          <div class="mega-menu__sidebar">
+            {%- if has_custom_blocks -%}
+              {%- assign sidebar_index = 0 -%}
+              {%- assign rendered_sidebar_labels = '' -%}
+              {%- for block in section.blocks -%}
+                {%- assign block_target_down = block.settings.target_menu_item | downcase | strip -%}
+                {%- if block.type == 'custom_card'
+                  and block_target_down == link_title_down
+                  and block.settings.sidebar_label != blank
+                -%}
+                  {%- assign label_down = block.settings.sidebar_label | downcase | strip -%}
+                  {%- unless rendered_sidebar_labels contains label_down -%}
+                    <a
+                      href="{{ block.settings.sidebar_link | default: block.settings.link }}"
+                      class="mega-menu__category{% if sidebar_index == 0 %} mega-menu__category--active{% endif %}"
+                    >
+                      {{- block.settings.sidebar_label -}}
+                    </a>
+                    {%- assign sidebar_index = sidebar_index | plus: 1 -%}
+                    {%- assign rendered_sidebar_labels = rendered_sidebar_labels | append: label_down | append: '||' -%}
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- if link.links.size > 0 -%}
+                {%- for sublink in link.links -%}
+                  {%- unless sublink.title contains 'Compare All' or sublink.title contains 'Learn More' -%}
+                    <a
+                      href="{{ sublink.url }}"
+                      class="mega-menu__category{% if forloop.first %} mega-menu__category--active{% endif %}"
+                      data-category-index="{{ forloop.index0 }}"
+                      data-parent-panel="{{ forloop.parentloop.index0 }}"
+                    >
+                      {{- sublink.title -}}
+                    </a>
+                  {%- endunless -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        {%- endunless -%}
+
+        <div class="mega-menu__products-wrapper">
+          {%- if has_custom_blocks -%}
+            <div class="mega-menu__products mega-menu__products--active">
+              <div class="mega-menu__custom-grid">
+                {%- for block in section.blocks -%}
+                  {%- assign block_target_down = block.settings.target_menu_item | downcase | strip -%}
+                  {%- if block.type == 'custom_card' and block_target_down == link_title_down -%}
+                    <div class="mega-menu__custom-card" {{ block.shopify_attributes }}>
+                      <a href="{{ block.settings.link }}" class="mega-menu__custom-card-link">
+                        {%- if block.settings.image != blank -%}
+                          <div class="mega-menu__custom-card-image">
+                            <img
+                              src="{{ block.settings.image | image_url: width: 500 }}"
+                              alt="{{ block.settings.title | escape }}"
+                              loading="lazy"
+                              width="500"
+                              height="350"
+                            >
+                          </div>
+                        {%- endif -%}
+                        {%- if block.settings.title != blank -%}
+                          <p class="mega-menu__custom-card-title">{{ block.settings.title }}</p>
+                        {%- endif -%}
+                      </a>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- else -%}
+            {%- assign direct_collection = link.object -%}
+            {%- if link.links.size == 0 and link.type == 'collection_link' and direct_collection != blank -%}
+              <div class="mega-menu__products mega-menu__products--active">
+                <div class="mega-menu__products-grid">
+                  {%- for product in direct_collection.products limit: section.settings.products_limit -%}
+                    {%- assign savings = product.compare_at_price | minus: product.price -%}
+                    <div class="mega-menu__card {% cycle 'card-bg': 'mega-menu__card--odd', 'mega-menu__card--even' %}">
+                      <a href="{{ product.url }}" class="mega-menu__card-link">
+                        <div class="mega-menu__card-inner">
+                          <div class="mega-menu__card-image">
+                            <img
+                              src="{{ product.featured_image | image_url: width: 400 }}"
+                              alt="{{ product.title | escape }}"
+                              loading="lazy"
+                              width="400"
+                              height="400"
+                            >
+                          </div>
+                          <div class="mega-menu__card-info">
+                            {%- if product.metafields.custom.short_title != blank -%}
+                              <h3 class="mega-menu__card-title">{{ product.metafields.custom.short_title }}</h3>
+                            {%- else -%}
+                              <h3 class="mega-menu__card-title">{{ product.handle }}</h3>
+                            {%- endif -%}
+                            {%- if product.metafields.custom.short_description != blank -%}
+                              <p class="mega-menu__card-desc">{{ product.metafields.custom.short_description }}</p>
+                            {%- elsif product.title != blank -%}
+                              <p class="mega-menu__card-desc">{{ product.title }}</p>
+                            {%- elsif product.metafields.descriptors.subtitle != blank -%}
+                              <p class="mega-menu__card-desc">{{ product.metafields.descriptors.subtitle }}</p>
+                            {%- endif -%}
+                            <p class="mega-menu__card-price">Starting at {{ product.price | money }}</p>
+                            {%- if product.compare_at_price > product.price -%}
+                              <p class="mega-menu__card-save">SAVE UP TO {{ savings | money }}</p>
+                            {%- endif -%}
+                            {%- if product.metafields.custom.short_title != blank -%}
+                              <p class="mega-menu__card-cta">
+                                SHOP {{ product.metafields.custom.short_title | upcase }}
+                              </p>
+                            {%- else -%}
+                              <p class="mega-menu__card-cta">SHOP {{ product.handle | upcase }}</p>
+                            {%- endif -%}
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  {%- endfor -%}
+                </div>
+                <div class="mega-menu__shop-all">
+                  <a href="{{ link.url }}"
+                    >SHOP ALL {{ link.title | upcase }}
+                    <svg
+                      viewBox="0 0 24 24"
+                      style="width:16px;height:16px;vertical-align:middle;margin-left:4px;stroke:currentColor;fill:none;stroke-width:2.5;"
+                    >
+                      <polyline points="9 6 15 12 9 18"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            {%- elsif link.links.size > 0 -%}
+              {%- assign cat_index = 0 -%}
+              {%- for sublink in link.links -%}
+                {%- unless sublink.title contains 'Compare All' or sublink.title contains 'Learn More' -%}
+                  <div
+                    class="mega-menu__products{% if cat_index == 0 %} mega-menu__products--active{% endif %}"
+                    data-products-index="{{ cat_index }}"
+                    data-products-panel="{{ forloop.parentloop.index0 }}"
+                  >
+                    <div class="mega-menu__products-grid">
+                      {%- for productLink in sublink.links -%}
+                        {%- unless productLink.title contains 'Compare' or productLink.title contains 'Shop All' -%}
+                          {%- assign product = productLink.object -%}
+                          {%- if product != blank -%}
+                            {%- assign savings = product.compare_at_price | minus: product.price -%}
+                            <div class="mega-menu__card {% cycle 'card-bg': 'mega-menu__card--odd', 'mega-menu__card--even' %}">
+                              <a href="{{ product.url }}" class="mega-menu__card-link">
+                                <div class="mega-menu__card-inner">
+                                  <div class="mega-menu__card-image">
+                                    <img
+                                      src="{{ product.featured_image | image_url: width: 400 }}"
+                                      alt="{{ product.title | escape }}"
+                                      loading="lazy"
+                                      width="400"
+                                      height="400"
+                                    >
+                                  </div>
+                                  <div class="mega-menu__card-info">
+                                    <h3 class="mega-menu__card-title">{{ productLink.title }}</h3>
+                                    {%- if product.title != blank -%}
+                                      <p class="mega-menu__card-desc">{{ product.title }}</p>
+                                    {%- elsif product.metafields.descriptors.subtitle != blank -%}
+                                      <p class="mega-menu__card-desc">{{ product.metafields.descriptors.subtitle }}</p>
+                                    {%- endif -%}
+                                    <p class="mega-menu__card-price">Starting at {{ product.price | money }}</p>
+                                    {%- if product.compare_at_price > product.price -%}
+                                      <p class="mega-menu__card-save">SAVE UP TO {{ savings | money }}</p>
+                                    {%- endif -%}
+                                    <p class="mega-menu__card-cta">SHOP {{ productLink.title | upcase }}</p>
+                                  </div>
+                                </div>
+                              </a>
+                            </div>
+                          {%- endif -%}
+                        {%- endunless -%}
+                      {%- endfor -%}
+                    </div>
+                    <div class="mega-menu__shop-all">
+                      <a href="{{ sublink.url }}"
+                        >SHOP ALL
+                        <svg
+                          viewBox="0 0 24 24"
+                          style="width:16px;height:16px;vertical-align:middle;margin-left:4px;stroke:currentColor;fill:none;stroke-width:2.5;"
+                        >
+                          <polyline points="9 6 15 12 9 18"/>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                  {%- assign cat_index = cat_index | plus: 1 -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- else -%}
+              <div class="mega-menu__empty">No products found for this category.</div>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
+</div>
+<!-- MOBILE TOP BAR -->
+<div class="mega-menu__mobile-topbar">
+  <!-- Logo -->
+  <div class="mega-menu__mobile-topbar-logo">
+    <a href="/">
+      {%- if section.settings.mobile_logo != blank -%}
+        <img
+          src="{{ section.settings.mobile_logo | image_url: width: 240 }}"
+          alt="{{ shop.name | escape }}"
+          width="120"
+          height="40"
+        >
+      {%- elsif section.settings.logo != blank -%}
+        <img
+          src="{{ section.settings.logo | image_url: width: 240 }}"
+          alt="{{ shop.name | escape }}"
+          width="120"
+          height="40"
+        >
+      {%- else -%}
+        <img src="{{ 'echelon-logo-new.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="120" height="40">
+      {%- endif -%}
+    </a>
+  </div>
+
+  <!-- Icons -->
+  <div class="mega-menu__mobile-topbar-icons">
+    <!-- Search -->
+    <a href="/search" class="mega-menu__mobile-topbar-btn" aria-label="Search">
+      <svg viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </a>
+
+    <!-- Account -->
+    <a href="/account" class="mega-menu__mobile-topbar-btn" aria-label="Account">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    </a>
+
+    <!-- Cart -->
+    <a href="/cart" class="mega-menu__mobile-topbar-btn" aria-label="Cart">
+      <svg viewBox="0 0 24 24">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="mega-menu__mobile-topbar-badge">{{ cart.item_count }}</span>
+    </a>
+
+    <!-- Hamburger -->
+    <button class="mega-menu__mobile-topbar-btn" id="mega-menu-hamburger" aria-label="Open menu" type="button">
+      <svg viewBox="0 0 24 24">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var section = document.querySelector('.mega-menu-section[data-section-id="{{ section.id }}"]');
+    if (!section) return;
+
+    var tabs = section.querySelectorAll('.mega-menu__tab');
+    var panels = section.querySelectorAll('.mega-menu__panel');
+
+    var tabHoverTimeout;
+    var sectionLeaveTimeout;
+
+    function activateTab(index) {
+      tabs.forEach(function (t) {
+        t.classList.remove('mega-menu__tab--active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tabs[index].classList.add('mega-menu__tab--active');
+      tabs[index].setAttribute('aria-selected', 'true');
+
+      panels.forEach(function (p) {
+        p.classList.remove('mega-menu__panel--active');
+      });
+      var target = section.querySelector('[data-panel-index="' + index + '"]');
+      if (target) target.classList.add('mega-menu__panel--active');
+
+      if (target) {
+        var cats = target.querySelectorAll('.mega-menu__category');
+        var prods = target.querySelectorAll('.mega-menu__products');
+        cats.forEach(function (c) {
+          c.classList.remove('mega-menu__category--active');
+        });
+        prods.forEach(function (p) {
+          p.classList.remove('mega-menu__products--active');
+        });
+        if (cats[0]) cats[0].classList.add('mega-menu__category--active');
+        if (prods[0]) prods[0].classList.add('mega-menu__products--active');
+      }
+    }
+
+    function deactivateAll() {
+      tabs.forEach(function (t) {
+        t.classList.remove('mega-menu__tab--active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach(function (p) {
+        p.classList.remove('mega-menu__panel--active');
+      });
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('mouseenter', function () {
+        clearTimeout(sectionLeaveTimeout);
+        clearTimeout(tabHoverTimeout);
+
+        tabHoverTimeout = setTimeout(function () {
+          if (tab.hasAttribute('data-tab-index')) {
+            activateTab(i);
+          } else {
+            deactivateAll();
+            tab.classList.add('mega-menu__tab--active');
+          }
+        }, 150);
+      });
+
+      tab.addEventListener('mouseleave', function () {
+        clearTimeout(tabHoverTimeout);
+        if (!tab.hasAttribute('data-tab-index')) {
+          tab.classList.remove('mega-menu__tab--active');
+        }
+      });
+    });
+
+    section.addEventListener('mouseleave', function () {
+      clearTimeout(tabHoverTimeout);
+      sectionLeaveTimeout = setTimeout(function () {
+        deactivateAll();
+      }, 200);
+    });
+
+    section.addEventListener('mouseenter', function () {
+      clearTimeout(sectionLeaveTimeout);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!section.contains(e.target)) deactivateAll();
+    });
+
+    var hoverTimeout;
+    var categories = section.querySelectorAll('.mega-menu__category');
+
+    categories.forEach(function (cat) {
+      cat.addEventListener('mouseenter', function () {
+        var self = this;
+        var panelIndex = self.getAttribute('data-parent-panel');
+        var catIndex = self.getAttribute('data-category-index');
+        var panel = section.querySelector('[data-panel-index="' + panelIndex + '"]');
+        if (!panel) return;
+
+        clearTimeout(hoverTimeout);
+        hoverTimeout = setTimeout(function () {
+          panel.querySelectorAll('.mega-menu__category').forEach(function (c) {
+            c.classList.remove('mega-menu__category--active');
+          });
+          self.classList.add('mega-menu__category--active');
+          panel.querySelectorAll('.mega-menu__products').forEach(function (p) {
+            p.classList.remove('mega-menu__products--active');
+          });
+          var target = panel.querySelector('[data-products-index="' + catIndex + '"]');
+          if (target) target.classList.add('mega-menu__products--active');
+        }, 150);
+      });
+
+      cat.addEventListener('mouseleave', function () {
+        clearTimeout(hoverTimeout);
+      });
+
+      cat.addEventListener('click', function (e) {
+        var panelIndex = this.getAttribute('data-parent-panel');
+        var catIndex = this.getAttribute('data-category-index');
+        var panel = section.querySelector('[data-panel-index="' + panelIndex + '"]');
+        if (!panel) return;
+
+        panel.querySelectorAll('.mega-menu__category').forEach(function (c) {
+          c.classList.remove('mega-menu__category--active');
+        });
+        this.classList.add('mega-menu__category--active');
+        panel.querySelectorAll('.mega-menu__products').forEach(function (p) {
+          p.classList.remove('mega-menu__products--active');
+        });
+        var target = panel.querySelector('[data-products-index="' + catIndex + '"]');
+        if (target) target.classList.add('mega-menu__products--active');
+        e.preventDefault();
+      });
+    });
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('keydown', function (e) {
+        var index = Array.prototype.indexOf.call(tabs, this);
+        var newIndex;
+        if (e.key === 'ArrowRight') {
+          newIndex = (index + 1) % tabs.length;
+          tabs[newIndex].focus();
+          tabs[newIndex].click();
+          e.preventDefault();
+        } else if (e.key === 'ArrowLeft') {
+          newIndex = (index - 1 + tabs.length) % tabs.length;
+          tabs[newIndex].focus();
+          tabs[newIndex].click();
+          e.preventDefault();
+        }
+      });
+    });
+
+    /* ============================================
+       MOBILE DRAWER
+       ============================================ */
+    var drawer = section.querySelector('.mega-menu__mobile-drawer');
+    var triggerBtn = document.querySelector('.floating-menu [data-drawer-content="equipment"]');
+    var hamburgerBtn = section.querySelector('#mega-menu-hamburger');
+    if (hamburgerBtn) {
+      hamburgerBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openDrawer();
+      });
+    }
+    var closeBtn = section.querySelector('.mega-menu__mobile-close');
+    var backBtn = section.querySelector('.mega-menu__mobile-header-left');
+    var backArrow = section.querySelector('.mega-menu__mobile-back');
+    var logoEl = section.querySelector('.mega-menu__mobile-logo');
+    var levelTitle = section.querySelector('.mega-menu__mobile-level-title');
+    var allLevels = section.querySelectorAll('.mega-menu__mobile-level');
+    var currentLevel = 1;
+    var navHistory = [];
+
+    if (!drawer) return;
+
+    function openDrawer() {
+      drawer.classList.add('mega-menu__mobile-drawer--open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('mega-menu__mobile-drawer--open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      setTimeout(function () {
+        resetToLevel1();
+      }, 300);
+    }
+
+    function resetToLevel1() {
+      allLevels.forEach(function (lvl) {
+        lvl.classList.remove('mega-menu__mobile-level--active');
+      });
+      var level1 = section.querySelector('[data-mobile-level="1"]');
+      if (level1) level1.classList.add('mega-menu__mobile-level--active');
+      backArrow.style.display = 'none';
+      logoEl.style.display = '';
+      levelTitle.style.display = 'none';
+      currentLevel = 1;
+      navHistory = [];
+    }
+
+    function showLevel(levelEl, title) {
+      allLevels.forEach(function (lvl) {
+        lvl.classList.remove('mega-menu__mobile-level--active');
+      });
+      levelEl.classList.add('mega-menu__mobile-level--active');
+
+      if (title) {
+        backArrow.style.display = '';
+        logoEl.style.display = 'none';
+        levelTitle.style.display = '';
+        levelTitle.textContent = title;
+      } else {
+        backArrow.style.display = 'none';
+        logoEl.style.display = '';
+        levelTitle.style.display = 'none';
+      }
+    }
+
+    if (triggerBtn) {
+      triggerBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openDrawer();
+      });
+    }
+
+    closeBtn.addEventListener('click', closeDrawer);
+    var hamburgerBtn = document.querySelector('#mega-menu-hamburger');
+    if (hamburgerBtn) {
+      hamburgerBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openDrawer();
+      });
+    }
+    backBtn.addEventListener('click', function () {
+      navHistory.pop();
+      if (navHistory.length === 0) {
+        resetToLevel1();
+      } else {
+        var prev = navHistory[navHistory.length - 1];
+        showLevel(prev.el, prev.title);
+      }
+    });
+
+    var collapseButtons = section.querySelectorAll('[data-mobile-collapse]');
+    collapseButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        navHistory.pop();
+        if (navHistory.length === 0) {
+          resetToLevel1();
+        } else {
+          var prev = navHistory[navHistory.length - 1];
+          showLevel(prev.el, prev.title);
+        }
+      });
+    });
+
+    var l1Buttons = section.querySelectorAll('[data-mobile-target]');
+    l1Buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetIdx = this.getAttribute('data-mobile-target');
+        var level2 = section.querySelector('[data-mobile-level="2"][data-mobile-parent="' + targetIdx + '"]');
+        if (level2) {
+          navHistory.push({ el: section.querySelector('[data-mobile-level="1"]'), title: null });
+          showLevel(level2, null);
+          backArrow.style.display = '';
+          logoEl.style.display = '';
+          levelTitle.style.display = 'none';
+          currentLevel = 2;
+        }
+      });
+    });
+
+    var l2Buttons = section.querySelectorAll('[data-mobile-sub-target]');
+    l2Buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetKey = this.getAttribute('data-mobile-sub-target');
+        var subTitle = this.getAttribute('data-mobile-sub-title');
+        var level3 = section.querySelector('[data-mobile-level="3"][data-mobile-sub-parent="' + targetKey + '"]');
+        if (level3) {
+          var currentL2 = this.closest('[data-mobile-level="2"]');
+          navHistory.push({ el: currentL2, title: null });
+          showLevel(level3, subTitle);
+          currentLevel = 3;
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Mega Menu 2",
+  "tag": "section",
+  "class": "mega-menu-wrapper",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Logo displayed at the top-left corner of the mega menu on desktop."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu",
+      "info": "Select the menu to power the mega menu tabs and categories."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_logo",
+      "label": "Mobile logo",
+      "info": "Logo shown in the mobile drawer header."
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_card_bg",
+      "label": "Desktop card background",
+      "info": "Background image for product cards on desktop."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_card_bg",
+      "label": "Mobile card background",
+      "info": "Background image for product cards on mobile."
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Products to show",
+      "info": "Number of product cards to display per collection.",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Header Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_call",
+      "label": "Show call icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Call Popup"
+    },
+    {
+      "type": "text",
+      "id": "sales_label",
+      "label": "Sales label",
+      "default": "Sales"
+    },
+    {
+      "type": "text",
+      "id": "sales_number",
+      "label": "Sales phone number",
+      "default": "+1 (555) 010-0000"
+    },
+    {
+      "type": "text",
+      "id": "support_label",
+      "label": "Customer service label",
+      "default": "Customer Service"
+    },
+    {
+      "type": "text",
+      "id": "support_number",
+      "label": "Customer service phone number",
+      "default": "+1 (555) 010-0000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom_card",
+      "name": "Custom Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "target_menu_item",
+          "label": "Target menu item",
+          "info": "Enter the exact menu tab title this card belongs to (e.g. Membership)."
+        },
+        {
+          "type": "header",
+          "content": "Sidebar"
+        },
+        {
+          "type": "text",
+          "id": "sidebar_label",
+          "label": "Sidebar label",
+          "info": "Text shown in the left sidebar for this card (e.g. Compare All)."
+        },
+        {
+          "type": "url",
+          "id": "sidebar_link",
+          "label": "Sidebar link",
+          "info": "Where the sidebar label links to."
+        },
+        {
+          "type": "header",
+          "content": "Card"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Shown below the image and used as alt text."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mega Menu 2"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,469 @@
+{{ 'gel-bundle-builder.css' | asset_url | stylesheet_tag }}
+
+<div class="bundle-main-container">
+  <div class="bundle-builder" id="bundle-builder">
+    <div class="bundle-builder__left">
+      <div class="bundle-gallery-wrapper">
+        <div class="bundle-gallery__viewport">
+          <div class="bundle-gallery__main">
+            {% assign gallery_index = 0 %}
+            {% for block in section.blocks -%}
+              {%- if block.type == 'gallery_image' %}
+                <div class="bundle-gallery__item {% if gallery_index == 0 %}active{% endif %}">
+                  <img src="{{ block.settings.image | image_url: width: 800 }}" alt="Gallery Image">
+                </div>
+                {% assign gallery_index = gallery_index | plus: 1 %}
+              {% endif -%}
+            {%- endfor %}
+          </div>
+        </div>
+
+        <div class="thumbnails-navigation-wrapper">
+          <div class="nav-arrow-container">
+            <button class="gallery-nav prev" id="gallery-prev" aria-label="Previous">
+              {% render 'back-icon-chevron' %}
+            </button>
+          </div>
+
+          <div class="bundle-gallery__thumbnails">
+            {% assign thumb_index = 0 %}
+            {% for block in section.blocks -%}
+              {%- if block.type == 'gallery_image' %}
+                <div class="bundle-gallery__thumb {% if thumb_index == 0 %}active{% endif %}" data-index="{{ thumb_index }}">
+                  <img src="{{ block.settings.image | image_url: width: 150 }}" alt="Thumb">
+                </div>
+                {% assign thumb_index = thumb_index | plus: 1 %}
+              {% endif -%}
+            {%- endfor %}
+          </div>
+
+          <div class="nav-arrow-container">
+            <button class="gallery-nav next" id="gallery-next" aria-label="Next">
+              {% render 'forward-icon-chevron' %}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bundle-builder__right">
+      <div class="bundle-rating-wrapper">
+        <div class="bundle-rating__stars-pill">
+          <span class="stars-icon">★★★★★</span>
+        </div>
+        <div class="bundle-rating__text">
+          <strong>{{ section.settings.review_rating | default: '4.7/5' }}</strong>
+          {{ section.settings.review_count | default: '100k+ customers' }}
+        </div>
+      </div>
+
+      <div class="bundle-product-title">
+        <h1>{{ section.settings.heading_main | default: 'GEL BREAK™: Nail Strengthener' }}</h1>
+      </div>
+
+      <div class="review-pill-container">
+        <div class="review-pill__content">
+          <div class="review-pill__avatar">
+            <img src="{{ section.settings.review_image | image_url: width: 100 }}" alt="Reviewer">
+          </div>
+          <div class="review-pill__text-wrapper">
+            <p class="review-pill__comment">"{{ section.settings.review_text }}"</p>
+            <div class="review-pill__author-row">
+              <span class="author-name">{{ section.settings.reviewer_name }}</span>
+              <span class="verified-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#29B675">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                Verified Buyer
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bundle-social-proof">
+        <p>{{ section.settings.social_proof_text | default: '20k+ bought in past month' }}</p>
+      </div>
+
+      <div class="bundle-benefits-list">
+        {% for i in (1..3) %}
+          {% capture benefit_text_key %}benefit_text_{{ i }}{% endcapture %}
+          {% assign benefit_text = section.settings[benefit_text_key] %}
+          {% if benefit_text != blank %}
+            <div class="benefit-item">
+              <span class="benefit-icon">
+                {% if section.settings.benefit_icon != blank %}
+                  <img src="{{ section.settings.benefit_icon | image_url: width: 40 }}" alt="icon">
+                {% else %}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#FCEAEA">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                {% endif %}
+              </span>
+              <div class="benefit-text-content">{{ benefit_text }}</div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="bundle-promo-banner">
+        <div class="promo-banner__content">
+          <span class="promo-icon">
+            {% if section.settings.promo_icon != blank %}
+              <img src="{{ section.settings.promo_icon | image_url: width: 40 }}" alt="Promo Icon">
+            {% else %}
+              ⌛
+            {% endif %}
+          </span>
+          <span class="promo-text">{{ section.settings.promo_text | default: 'LIMITED TIME OFFER' }}</span>
+        </div>
+      </div>
+
+      <div class="bundle-selector-container">
+        <h3 class="bundle-selector__title">CHOOSE YOUR BUNDLE & SAVE:</h3>
+
+        <div class="bundle-options-list">
+          {% for block in section.blocks %}
+            {% if block.type == 'bundle_option' %}
+              <div
+                class="bundle-option bundle-option--{{ forloop.index }} {% if block.settings.badge_text contains 'Popular' %}is-popular{% endif %} {% if block.settings.default_selected %}is-active{% endif %}"
+                data-bundle-id="{{ block.id }}"
+                data-active-color="{{ block.settings.active_header_bg }}"
+                data-inactive-color="{{ block.settings.inactive_header_bg }}"
+              >
+                {% if block.settings.badge_text != blank %}
+                  <div class="bundle-option__header" style="--active-bg: {{ block.settings.active_header_bg }}; --inactive-bg: {{ block.settings.inactive_header_bg }};">
+                    {{ block.settings.badge_text }}
+                  </div>
+                {% endif %}
+
+                <div class="bundle-option__body">
+                  <div class="bundle-option__left">
+                    <div class="custom-radio-outer">
+                      <div class="custom-radio-inner"></div>
+                    </div>
+                    <div class="bundle-info">
+                      <span class="bundle-name">{{ block.settings.bundle_name }}</span>
+                      {% if block.settings.saving_tag != blank %}
+                        <span class="bundle-saving-tag">{{ block.settings.saving_tag }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                  <div class="bundle-option__right">
+                    <span class="bundle-old-price">{{ block.settings.old_price }}</span>
+                    <span class="bundle-main-price">{{ block.settings.main_price }}</span>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="bundle-step-two" id="step-2-selection" style="display: none; margin-top: 30px;">
+          <h3 class="bundle-selector__title">STEP 2: SELECT YOUR SHADES</h3>
+          <div id="dynamic-shades-container" class="shades-grid"></div>
+        </div>
+
+        <button class="bundle-add-to-cart">
+          ADD TO CART
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right" style="fill: none;stroke: currentColor;width: var(--rsw, 100%);height: auto" role="presentation">
+              <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <div class="bundle-trust-bar">
+          <div class="trust-bar__item">
+            <span class="trust-icon">
+              {% if section.settings.ship_icon != blank %}
+                <img src="{{ section.settings.ship_icon | image_url: width: 40 }}" alt="Shipping">
+              {% else %}
+                <img src="{{ 'placeholder-image.svg' | asset_url }}" class="r-9jx5iw" loading="lazy">
+              {% endif %}
+            </span>
+            <p>Ship <strong>FREE</strong> by, <span id="shipping-dynamic-date">Thu, Mar 19</span></p>
+          </div>
+          <div class="trust-bar__divider"></div>
+          <div class="trust-bar__item">
+            <span class="trust-icon">
+              {% if section.settings.order_icon != blank %}
+                <img src="{{ section.settings.order_icon | image_url: width: 40 }}" alt="Orders">
+              {% else %}
+                <img src="{{ 'placeholder-image.svg' | asset_url }}" class="r-1kj8phz" loading="lazy">
+              {% endif %}
+            </span>
+            <p><strong>{{ section.settings.orders_left_count | default: '4' }} orders</strong> at this price left</p>
+          </div>
+        </div>
+
+        <div class="bundle-includes-section">
+          <h3 class="includes-title">{{ section.settings.includes_heading | default: 'Gel Break™ Includes:' }}</h3>
+          <div class="includes-box">
+            <div class="includes-image">
+              {% if section.settings.includes_image != blank %}
+                <img src="{{ section.settings.includes_image | image_url: width: 300 }}" alt="Includes">
+              {% else %}
+                {{ 'image' | placeholder_svg_tag }}
+              {% endif %}
+            </div>
+            <div class="includes-list">
+              {% for i in (1..4) %}
+                {% capture inc_text_key %}include_text_{{ i }}{% endcapture %}
+                {% assign inc_text = section.settings[inc_text_key] %}
+                {% if inc_text != blank %}
+                  <div class="include-row">
+                    <span class="include-icon">
+                      {% if section.settings.include_heart_icon != blank %}
+                        <img src="{{ section.settings.include_heart_icon | image_url: width: 30 }}" alt="heart">
+                      {% else %}
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A9D4F5" stroke-width="2">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                      {% endif %}
+                    </span>
+                    <span class="include-text">{{ inc_text }}</span>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="bundle-accordions-wrapper">
+          {% for i in (1..5) %}
+            {% capture acc_title_key %}acc_title_{{ i }}{% endcapture %}
+            {% capture acc_content_key %}acc_content_{{ i }}{% endcapture %}
+            {% capture acc_open_key %}acc_open_{{ i }}{% endcapture %}
+            {% assign acc_title = section.settings[acc_title_key] %}
+            {% assign acc_content = section.settings[acc_content_key] %}
+            {% assign is_open = section.settings[acc_open_key] %}
+            {% if acc_title != blank %}
+              <div class="bundle-accordion-item {% if is_open %}is-open{% endif %}">
+                <button class="bundle-accordion-header" type="button">
+                  <span>{{ acc_title }}</span>
+                  <span class="acc-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="bundle-accordion-content" style="{% if is_open %}display: block;{% else %}display: none;{% endif %}">
+                  <div class="acc-content-inner">{{ acc_content }}</div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    const initGallery = () => {
+      const items = document.querySelectorAll('.bundle-gallery__item');
+      const thumbs = document.querySelectorAll('.bundle-gallery__thumb');
+      const thumbContainer = document.querySelector('.bundle-gallery__thumbnails');
+      const prevBtn = document.getElementById('gallery-prev');
+      const nextBtn = document.getElementById('gallery-next');
+
+      if (!items.length || !thumbs.length) return;
+
+      const updateGallery = (newIndex) => {
+        items.forEach((item, i) => item.classList.toggle('active', i === newIndex));
+        thumbs.forEach((thumb, i) => thumb.classList.toggle('active', i === newIndex));
+        const activeThumb = thumbs[newIndex];
+        if (activeThumb && thumbContainer) {
+          const scrollLeft = activeThumb.offsetLeft - thumbContainer.offsetWidth / 2 + activeThumb.offsetWidth / 2;
+          thumbContainer.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+        }
+      };
+
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', function (e) {
+          e.preventDefault();
+          const index = parseInt(this.getAttribute('data-index'));
+          if (!isNaN(index)) updateGallery(index);
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const current = Array.from(items).findIndex((item) => item.classList.contains('active'));
+          updateGallery((current - 1 + items.length) % items.length);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const current = Array.from(items).findIndex((item) => item.classList.contains('active'));
+          updateGallery((current + 1) % items.length);
+        });
+      }
+    };
+
+    const initBundleLogic = () => {
+      const bundleOptions = document.querySelectorAll('.bundle-option');
+      const addToCartBtn = document.querySelector('.bundle-add-to-cart');
+
+      bundleOptions.forEach((option) => {
+        option.addEventListener('click', function () {
+          bundleOptions.forEach((opt) => {
+            opt.classList.remove('is-active');
+            const header = opt.querySelector('.bundle-option__header');
+            if (header) {
+              header.style.backgroundColor = opt.dataset.inactiveColor;
+              header.style.color = '#4D1A1A';
+            }
+          });
+          this.classList.add('is-active');
+        });
+      });
+
+      if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          const activeBundle = document.querySelector('.bundle-option.is-active');
+          if (!activeBundle) {
+            alert('Please select a bundle first!');
+            return;
+          }
+
+          const bundleName = activeBundle.querySelector('.bundle-name').innerText.toUpperCase();
+          let qty = 1;
+          if (bundleName.includes('3 GET 2')) qty = 5;
+          else if (bundleName.includes('2 GET 1')) qty = 3;
+
+          const mainVariantId = 12345678901234 /* Replace with your main product variant ID */;
+
+          fetch(window.Shopify.routes.root + 'cart/clear.js').then(() => {
+            fetch(window.Shopify.routes.root + 'cart/add.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ items: [{ id: mainVariantId, quantity: qty }] }),
+            })
+              .then((response) => {
+                window.location.href = response.ok ? '/checkout' : '/cart';
+              })
+              .catch((err) => {
+                console.error('Cart Error:', err);
+                window.location.href = '/cart';
+              });
+          });
+        });
+      }
+    };
+
+    const initAccordions = () => {
+      document.querySelectorAll('.bundle-accordion-header').forEach((header) => {
+        header.addEventListener('click', () => {
+          const parent = header.parentElement;
+          const content = header.nextElementSibling;
+          const isOpen = parent.classList.contains('is-open');
+          content.style.display = isOpen ? 'none' : 'block';
+          parent.classList.toggle('is-open');
+        });
+      });
+    };
+
+    const updateShippingDate = () => {
+      const dateElement = document.getElementById('shipping-dynamic-date');
+      if (!dateElement) return;
+      const date = new Date();
+      date.setDate(date.getDate() + 2);
+      dateElement.textContent = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initGallery();
+      initBundleLogic();
+      initAccordions();
+      updateShippingDate();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Gel Bundle Builder",
+  "settings": [
+    { "type": "header", "content": "Layout Settings" },
+    { "type": "number", "id": "container_max_width", "label": "Container Max Width (px)", "default": 1200 },
+    { "type": "text", "id": "review_rating", "label": "Rating Score", "default": "4.7/5", "info": "Example: 4.7/5" },
+    { "type": "text", "id": "review_count", "label": "Review Count Subtext", "default": "100k+ customers", "info": "Text appearing after the rating" },
+    { "type": "text", "id": "heading_main", "label": "Product Main Title", "default": "GEL BREAK™: Nail Strengthener" },
+    { "type": "image_picker", "id": "review_image", "label": "Reviewer Avatar" },
+    { "type": "textarea", "id": "review_text", "label": "Review Comment", "default": "Easy to apply and gives a beautiful shine to the nails. It smooths the surface and makes nails look healthier." },
+    { "type": "text", "id": "reviewer_name", "label": "Reviewer Name", "default": "Luna J." },
+    { "type": "text", "id": "social_proof_text", "label": "Social Proof Text", "default": "20k+ bought in past month" },
+    { "type": "image_picker", "id": "benefit_icon", "label": "Benefits Heart Icon", "info": "Option to upload a custom heart/icon" },
+    { "type": "text", "id": "benefit_text_1", "label": "Benefit Line 1", "default": "Enriched with strengthening 'Bamboo extract'" },
+    { "type": "text", "id": "benefit_text_2", "label": "Benefit Line 2", "default": "Formulated to restore, renew, and strengthen your nails" },
+    { "type": "text", "id": "benefit_text_3", "label": "Benefit Line 3", "default": "Stronger nails in just 7 days" },
+    { "type": "image_picker", "id": "promo_icon", "label": "Promo Banner Icon", "info": "Upload an hourglass or promo icon" },
+    { "type": "text", "id": "promo_text", "label": "Promo Banner Text", "default": "LIMITED TIME OFFER" },
+    { "type": "image_picker", "id": "ship_icon", "label": "Shipping Icon" },
+    { "type": "image_picker", "id": "order_icon", "label": "Urgency/Order Icon" },
+    { "type": "text", "id": "orders_left_count", "label": "Orders Left Count", "default": "4" },
+    { "type": "header", "content": "Product Ingredients" },
+    { "type": "text", "id": "includes_heading", "label": "Section Heading", "default": "Gel Break™ Includes:" },
+    { "type": "image_picker", "id": "includes_image", "label": "Side Image" },
+    { "type": "image_picker", "id": "include_heart_icon", "label": "Heart Icon (Blue/Light)" },
+    { "type": "text", "id": "include_text_1", "label": "Line 1", "default": "Natural Bamboo Extract" },
+    { "type": "text", "id": "include_text_2", "label": "Line 2", "default": "Hydrating Botanicals" },
+    { "type": "text", "id": "include_text_3", "label": "Line 3", "default": "Serum-Strength Formula" },
+    { "type": "text", "id": "include_text_4", "label": "Line 4", "default": "Clean Ingredients" },
+    { "type": "header", "content": "Product Accordions" },
+    { "type": "text", "id": "acc_title_1", "label": "Accordion 1 Title", "default": "Why Gel Break™ Works?" },
+    { "type": "richtext", "id": "acc_content_1", "label": "Accordion 1 Content" },
+    { "type": "checkbox", "id": "acc_open_1", "label": "Open by default?", "default": true },
+    { "type": "text", "id": "acc_title_2", "label": "Accordion 2 Title", "default": "How to use?" },
+    { "type": "richtext", "id": "acc_content_2", "label": "Accordion 2 Content" },
+    { "type": "checkbox", "id": "acc_open_2", "label": "Open by default?", "default": false },
+    { "type": "text", "id": "acc_title_3", "label": "Accordion 3 Title", "default": "The Gel Break™ Formula" },
+    { "type": "richtext", "id": "acc_content_3", "label": "Accordion 3 Content" },
+    { "type": "checkbox", "id": "acc_open_3", "label": "Open by default?", "default": false },
+    { "type": "text", "id": "acc_title_4", "label": "Accordion 4 Title", "default": "FAQs" },
+    { "type": "richtext", "id": "acc_content_4", "label": "Accordion 4 Content" },
+    { "type": "checkbox", "id": "acc_open_4", "label": "Open by default?", "default": false },
+    { "type": "text", "id": "acc_title_5", "label": "Accordion 5 Title", "default": "Shipping & Delivery" },
+    { "type": "richtext", "id": "acc_content_5", "label": "Accordion 5 Content" },
+    { "type": "checkbox", "id": "acc_open_5", "label": "Open by default?", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "gallery_image",
+      "name": "Gallery Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Select Image" }
+      ]
+    },
+    {
+      "type": "bundle_option",
+      "name": "Bundle Option Card",
+      "settings": [
+        { "type": "text", "id": "badge_text", "label": "Badge (e.g. Best Value)", "default": "Best Value" },
+        { "type": "color", "id": "active_header_bg", "label": "Active Header Background", "default": "#4D1A1A" },
+        { "type": "color", "id": "inactive_header_bg", "label": "Inactive Header Background", "default": "#EED8B5" },
+        { "type": "text", "id": "bundle_name", "label": "Bundle Name", "default": "BUY 3 GET 2 FREE" },
+        { "type": "text", "id": "saving_tag", "label": "Saving Tag", "default": "SAVING 40%" },
+        { "type": "text", "id": "old_price", "label": "Old Price", "default": "€85.00" },
+        { "type": "text", "id": "main_price", "label": "Main Price", "default": "€51.00" },
+        { "type": "checkbox", "id": "default_selected", "label": "Selected by default?", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gel Bundle Builder",
+      "blocks": [{ "type": "gallery_image" }, { "type": "gallery_image" }, { "type": "gallery_image" }]
+    }
+  ]
+}
+{% endschema %}

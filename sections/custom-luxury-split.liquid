@@ -1,0 +1,207 @@
+<section class="custom-luxury-split section-{{ section.id }}" 
+         style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="luxury-container">
+    <div class="split-flex-box" style="flex-direction: {{ section.settings.image_position }};">
+      
+      <div class="text-side-block" style="background-color: {{ section.settings.bg_color }};">
+        <div class="text-inner-content">
+          {% if section.settings.title != blank %}
+            <h2 class="split-h2">{{ section.settings.title }}</h2>
+          {% endif %}
+          {% if section.settings.text != blank %}
+            <div class="split-p">
+              {{ section.settings.text }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="image-side-block">
+        <div class="zoom-container-inner">
+          {% if section.settings.image != blank %}
+            <img src="{{ section.settings.image | img_url: '1200x' }}" 
+                 alt="{{ section.settings.image.alt }}" 
+                 class="luxury-zoom-img"
+                 loading="lazy">
+          {% else %}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .custom-luxury-split .luxury-container {
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px;
+  }
+
+  .split-flex-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .text-side-block {
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 50px;
+  }
+
+  .text-inner-content {
+    max-width: 420px; 
+    text-align: {{ section.settings.text_alignment }};
+  }
+
+  .split-h2 {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    color: {{ section.settings.text_color }};
+    font-family: inherit;
+    line-height: 1.2;
+  }
+
+  .split-p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: {{ section.settings.text_color }};
+    opacity: 0.9;
+    font-family: inherit;
+  }
+
+  .image-side-block {
+    flex: 1 1 50%;
+    line-height: 0;
+  }
+
+  .zoom-container-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .luxury-zoom-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .image-side-block:hover .luxury-zoom-img {
+    transform: scale(1.1);
+  }
+
+  @media screen and (max-width: 768px) {
+    .split-flex-box {
+      flex-direction: column-reverse !important;
+    }
+    .text-side-block, .image-side-block {
+      flex: 1 1 100%;
+    }
+    .text-side-block {
+      padding: 40px 20px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Section Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Desktop Image Position",
+      "options": [
+        { "value": "row", "label": "Image Right" },
+        { "value": "row-reverse", "label": "Image Left" }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "WHO WE ARE"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Description",
+      "default": "<p>Add your content here with premium spacing.</p>"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Text Block Background",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}

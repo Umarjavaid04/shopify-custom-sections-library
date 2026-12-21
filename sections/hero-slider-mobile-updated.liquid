@@ -1,0 +1,582 @@
+{% schema %}
+{
+  "name": "Custom Hero Slider",
+  "settings": [
+    {
+      "type": "color",
+      "id": "container_bg",
+      "label": "Container Background",
+      "default": "#eefceb"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background Image (Desktop)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_background_image",
+          "label": "Background Image (Mobile)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_product_image",
+          "label": "Mobile Product Card Image"
+        },
+        {
+          "type": "text",
+          "id": "heading_italic",
+          "label": "Heading (Italic Part)",
+          "default": "Fresh 100%"
+        },
+        {
+          "type": "text",
+          "id": "heading_bold",
+          "label": "Heading (Bold Part)",
+          "default": "Halal Meat & Groceries Delivered to Your Door"
+        },
+        {
+          "type": "textarea",
+          "id": "subtext",
+          "label": "Subtext",
+          "default": "Premium quality halal meat, South Asian & Middle Eastern groceries, and farm-fresh produce now available with express delivery across Mississauga."
+        },
+        {
+          "type": "text",
+          "id": "btn1_text",
+          "label": "Button 1 Text",
+          "default": "Shop Meat →"
+        },
+        {
+          "type": "url",
+          "id": "btn1_link",
+          "label": "Button 1 Link"
+        },
+        {
+          "type": "text",
+          "id": "btn2_text",
+          "label": "Button 2 Text",
+          "default": "Shop Groceries →"
+        },
+        {
+          "type": "url",
+          "id": "btn2_link",
+          "label": "Button 2 Link"
+        },
+        {
+          "type": "url",
+          "id": "facebook_link",
+          "label": "Facebook Link"
+        },
+        {
+          "type": "url",
+          "id": "instagram_link",
+          "label": "Instagram Link"
+        },
+        {
+          "type": "url",
+          "id": "tiktok_link",
+          "label": "TikTok Link"
+        },
+        {
+          "type": "url",
+          "id": "whatsapp_link",
+          "label": "WhatsApp Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Hero Slider",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* =============================================
+     DESKTOP STYLES — Bilkul same, koi change nahi
+     ============================================= */
+  #shopify-section-{{ section.id }} .hero-main-container {
+    width: 100%;
+    max-width: 1440px;
+    height: auto;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: {{ section.settings.container_bg }};
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  #shopify-section-{{ section.id }} .hero-slider {
+    width: 100%;
+    max-width: 1400px;
+    height: 579px;
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    background-color: transparent;
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ section.id }} .hero-slides-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  #shopify-section-{{ section.id }} .hero-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+  }
+
+  #shopify-section-{{ section.id }} .hero-content {
+    position: absolute;
+    width: 536px;
+    height: auto;
+    top: 56.45px;
+    left: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    z-index: 2;
+  }
+
+  #shopify-section-{{ section.id }} .hero-text-block {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  #shopify-section-{{ section.id }} .hero-heading {
+    margin: 0;
+    line-height: 120%;
+    letter-spacing: -0.02em;
+    color: #000;
+  }
+
+  #shopify-section-{{ section.id }} .hero-heading .italic-part {
+    font-family: 'Canela Trial', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 56px;
+  }
+
+  #shopify-section-{{ section.id }} .hero-heading .bold-part {
+    font-family: 'Canela Trial', serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 56px;
+  }
+
+  #shopify-section-{{ section.id }} .hero-subtext {
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 140%;
+    color: #000;
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .hero-buttons {
+    display: flex;
+    gap: 14px;
+  }
+
+  #shopify-section-{{ section.id }} .btn-meat,
+  #shopify-section-{{ section.id }} .btn-groceries {
+    height: 50px;
+    border-radius: 12px;
+    padding: 16px 24px;
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .btn-meat {
+    background: #479D4E;
+    color: #FFF;
+    border: none;
+  }
+
+  #shopify-section-{{ section.id }} .btn-meat:hover {
+    background: #3a8240;
+  }
+
+  #shopify-section-{{ section.id }} .btn-groceries {
+    background: transparent;
+    color: #479D4E;
+    border: 1px solid #479D4E;
+  }
+
+  #shopify-section-{{ section.id }} .btn-groceries:hover {
+    background: rgba(71, 157, 78, 0.1);
+  }
+
+  #shopify-section-{{ section.id }} .hero-socials {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .social-icon {
+    width: 37.09px;
+    height: 37.09px;
+    border-radius: 38.64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: transform 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .social-icon:hover {
+    transform: scale(1.1);
+  }
+
+  #shopify-section-{{ section.id }} .social-fb {
+    background: #479D4E;
+    padding: 10.05px 13.91px;
+  }
+
+  #shopify-section-{{ section.id }} .social-outline {
+    background: transparent;
+    border: 0.77px solid #479D4E;
+    padding: 10.05px;
+  }
+
+  #shopify-section-{{ section.id }} .hero-pagination {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    z-index: 10;
+  }
+
+  #shopify-section-{{ section.id }} .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid #479D4E;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .dot.active {
+    background: #479D4E;
+  }
+
+  /* Mobile product card — desktop pe hide */
+  #shopify-section-{{ section.id }} .mobile-product-card {
+    display: none;
+  }
+
+  /* =============================================
+     MOBILE STYLES — Sirf 768px se neeche
+     ============================================= */
+  @media screen and (max-width: 768px) {
+
+    #shopify-section-{{ section.id }} .hero-main-container {
+      height: auto;
+      padding: 10px;
+    }
+
+    /* Mobile background image swap */
+    #shopify-section-{{ section.id }} .hero-slide.has-mobile-bg {
+      background-image: var(--mobile-bg) !important;
+      background-position: center center;
+    }
+
+    #shopify-section-{{ section.id }} .hero-slider {
+      height: auto;
+      min-height: 680px;
+      border-radius: 20px;
+    }
+
+    #shopify-section-{{ section.id }} .hero-slides-wrapper {
+      height: auto;
+      align-items: stretch;
+    }
+
+    #shopify-section-{{ section.id }} .hero-slide {
+      height: auto;
+      min-height: 680px;
+      padding-bottom: 50px;
+      box-sizing: border-box;
+    }
+
+    #shopify-section-{{ section.id }} .hero-content {
+      position: relative;
+      width: 100%;
+      left: 0;
+      top: 0;
+      padding: 28px 20px 0;
+      gap: 24px;
+      box-sizing: border-box;
+    }
+
+    /* Mobile product card — show karo */
+    #shopify-section-{{ section.id }} .mobile-product-card {
+      display: block;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 0 0 4px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(71, 157, 78, 0.15);
+    }
+
+    #shopify-section-{{ section.id }} .mobile-product-card .halal-badge {
+      display: inline-block;
+      background: #479D4E;
+      color: #fff;
+      font-family: 'Satoshi', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Product image — agar add ki ho to show karo */
+    #shopify-section-{{ section.id }} .mobile-product-card .product-img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* Agar image nahi hai to placeholder grid */
+    #shopify-section-{{ section.id }} .mobile-product-card .product-img-placeholder {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    #shopify-section-{{ section.id }} .mobile-product-card .product-img-placeholder .p-item {
+      background: #fff;
+      border-radius: 10px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    /* Heading — same font size jesa mockup mein dihkaya */
+    #shopify-section-{{ section.id }} .hero-heading .italic-part,
+    #shopify-section-{{ section.id }} .hero-heading .bold-part {
+      font-size: 28px;
+    }
+
+    /* Subtext — same size */
+    #shopify-section-{{ section.id }} .hero-subtext {
+      font-size: 13px;
+    }
+
+    /* Buttons — side by side, equal width */
+    #shopify-section-{{ section.id }} .hero-buttons {
+      flex-direction: row;
+      gap: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .btn-meat,
+    #shopify-section-{{ section.id }} .btn-groceries {
+      flex: 1;
+      height: 44px;
+      font-size: 14px;
+      padding: 0 12px;
+      border-radius: 10px;
+    }
+
+    /* Socials — same icon size, gap thoda kam */
+    #shopify-section-{{ section.id }} .hero-socials {
+      gap: 20px;
+      margin-top: 20px !important;
+    }
+
+    #shopify-section-{{ section.id }} .social-icon {
+      width: 37px;
+      height: 37px;
+    }
+
+    /* Pagination — size same, gap thoda adjust */
+    #shopify-section-{{ section.id }} .hero-pagination {
+      bottom: 14px;
+      gap: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .dot {
+      width: 8px;
+      height: 8px;
+    }
+
+    #shopify-section-{{ section.id }} .dot.active {
+      width: 20px;
+      border-radius: 4px;
+    }
+  }
+</style>
+
+<div class="hero-main-container">
+  <div class="hero-slider" id="slider-{{ section.id }}">
+    <div class="hero-slides-wrapper" id="wrapper-{{ section.id }}">
+
+      {% for block in section.blocks %}
+      <div
+        class="hero-slide {% if block.settings.mobile_background_image %}has-mobile-bg{% endif %}"
+        {{ block.shopify_attributes }}
+        {% if block.settings.background_image %}style="background-image: url('{{ block.settings.background_image | img_url: 'master' }}'); {% if block.settings.mobile_background_image %}--mobile-bg: url('{{ block.settings.mobile_background_image | img_url: 'master' }}');{% endif %}"{% elsif block.settings.mobile_background_image %}style="--mobile-bg: url('{{ block.settings.mobile_background_image | img_url: 'master' }}');"{% endif %}
+      >
+        <div class="hero-content">
+
+          <!-- Mobile Product Card — Desktop pe CSS se hidden hai -->
+          <div class="mobile-product-card">
+            <span class="halal-badge">100% Halal Certified</span>
+            {% if block.settings.mobile_product_image %}
+              <img
+                src="{{ block.settings.mobile_product_image | img_url: 'master' }}"
+                alt="Halal Products"
+                class="product-img"
+              />
+            {% else %}
+              <div class="product-img-placeholder">
+                <div class="p-item">🥩</div>
+                <div class="p-item">🍚</div>
+                <div class="p-item">🧄</div>
+                <div class="p-item">🫙</div>
+                <div class="p-item">🥛</div>
+                <div class="p-item">🍅</div>
+                <div class="p-item">🛢️</div>
+                <div class="p-item">🌾</div>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="hero-text-block">
+            <h1 class="hero-heading">
+              <span class="italic-part">{{ block.settings.heading_italic }}</span>
+              <span class="bold-part">{{ block.settings.heading_bold }}</span>
+            </h1>
+            <p class="hero-subtext">{{ block.settings.subtext }}</p>
+          </div>
+
+          <div>
+            <div class="hero-buttons">
+              <a href="{{ block.settings.btn1_link | default: '#' }}" class="btn-meat">{{ block.settings.btn1_text }}</a>
+              <a href="{{ block.settings.btn2_link | default: '#' }}" class="btn-groceries">{{ block.settings.btn2_text }}</a>
+            </div>
+
+            <div class="hero-socials" style="margin-top: 32px;">
+              {% if block.settings.facebook_link %}
+              <a href="{{ block.settings.facebook_link }}" class="social-icon social-fb" aria-label="Facebook">
+                <svg width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.98785 16.4591V9.0525H8.38641L8.77818 5.76068H5.98785V4.15757C5.98785 3.30992 6.01094 2.46886 7.27438 2.46886H8.55406V0.115214C8.55406 0.0798266 7.45487 0 6.34284 0C4.02041 0 2.56622 1.36364 2.56622 3.86789V5.76068H0V9.0525H2.56622V16.4591H5.98785Z" fill="white"/></svg>
+              </a>
+              {% endif %}
+
+              {% if block.settings.instagram_link %}
+              <a href="{{ block.settings.instagram_link }}" class="social-icon social-outline" aria-label="Instagram">
+                <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.60599 0H12.0847C14.6247 0 16.691 2.06635 16.6909 4.60609V12.0848C16.6909 14.6246 14.6247 16.6909 12.0847 16.6909H4.60599C2.06625 16.6909 0 14.6247 0 12.0848V4.60609C0 2.06635 2.06625 0 4.60599 0ZM12.0848 15.2101C13.8081 15.2101 15.2101 13.8082 15.2101 12.0849H15.21V4.6062C15.21 2.88302 13.808 1.48101 12.0847 1.48101H4.60596C2.88279 1.48101 1.48087 2.88302 1.48087 4.6062V12.0848C1.48087 13.8082 2.88279 15.2102 4.60596 15.2101H12.0848Z" fill="#479D4E"/><path fill-rule="evenodd" clip-rule="evenodd" d="M4.17259 8.34586C4.17259 6.04493 6.04444 4.17303 8.34532 4.17303C10.6462 4.17303 12.518 6.04493 12.518 8.34586C12.518 10.6467 10.6462 12.5185 8.34532 12.5185C6.04444 12.5185 4.17259 10.6467 4.17259 8.34586ZM5.60936 8.34582C5.60936 9.85439 6.83676 11.0816 8.3453 11.0816C9.85383 11.0816 11.0812 9.85439 11.0812 8.34582C11.0812 6.83716 9.85393 5.60982 8.3453 5.60982C6.83667 5.60982 5.60936 6.83716 5.60936 8.34582Z" fill="#479D4E"/><path d="M12.5182 3.12982C12.2441 3.12982 11.9749 3.24078 11.7813 3.43519C11.5868 3.62865 11.475 3.89798 11.475 4.173C11.475 4.44717 11.5869 4.71641 11.7813 4.91082C11.9748 5.10428 12.2441 5.21619 12.5182 5.21619C12.7932 5.21619 13.0616 5.10428 13.256 4.91082C13.4504 4.71641 13.5614 4.44708 13.5614 4.173C13.5614 3.89798 13.4504 3.62865 13.256 3.43519C13.0625 3.24078 12.7932 3.12982 12.5182 3.12982Z" fill="#479D4E"/></svg>
+              </a>
+              {% endif %}
+
+              {% if block.settings.tiktok_link %}
+              <a href="{{ block.settings.tiktok_link }}" class="social-icon social-outline" aria-label="TikTok">
+                <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.7815 4.5C14.7543 4.5 13.8065 4.15969 13.0453 3.58559C12.1724 2.92746 11.5452 1.96207 11.3237 0.849375C11.2682 0.569598 11.239 0.285228 11.2365 0H8.30205V8.01844L8.29854 12.4105C8.29854 13.5847 7.53389 14.5804 6.47393 14.9305C6.15643 15.0355 5.82203 15.0798 5.48815 15.0613C5.04658 15.037 4.6328 14.9038 4.27315 14.6886C3.5078 14.2309 2.98889 13.4005 2.97483 12.4506C2.95268 10.9659 4.15291 9.75551 5.63651 9.75551C5.92936 9.75551 6.21061 9.80332 6.47393 9.89016V6.91066C6.19619 6.86953 5.91354 6.84809 5.62772 6.84809C4.00385 6.84809 2.4851 7.52309 1.39948 8.73914C0.578928 9.65812 0.0867408 10.8306 0.0108033 12.06C-0.0886889 13.6751 0.502288 15.2104 1.64838 16.3431C1.81678 16.5094 1.99362 16.6637 2.17854 16.8061C3.16115 17.5623 4.36244 17.9722 5.62772 17.9722C5.91354 17.9722 6.19619 17.9511 6.47393 17.91C7.65588 17.7349 8.74643 17.1939 9.60705 16.3431C10.6646 15.2979 11.2489 13.9103 11.2552 12.4334L11.2401 5.87461C11.7457 6.26465 12.2997 6.58772 12.8882 6.83578C13.8089 7.22426 14.7852 7.42113 15.79 7.42078V4.4993C15.7907 4.5 15.7822 4.5 15.7815 4.5Z" fill="#479D4E"/></svg>
+              </a>
+              {% endif %}
+
+              {% if block.settings.whatsapp_link %}
+              <a href="{{ block.settings.whatsapp_link }}" class="social-icon social-outline" aria-label="WhatsApp">
+                <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.3474 2.45236C12.7686 0.871778 10.669 0.000922851 8.43222 0C3.82313 0 0.0719824 3.75105 0.0701367 8.36137C0.0695039 9.83517 0.454491 11.2738 1.18629 12.5419L0 16.875L4.43288 15.7121C5.65431 16.3784 7.02944 16.7296 8.42882 16.73H8.43235C13.0409 16.73 16.7925 12.9786 16.7942 8.36807C16.7952 6.13366 15.9262 4.03286 14.3474 2.45236ZM8.43222 15.3177H8.42932C7.18226 15.3172 5.95917 14.9821 4.8919 14.349L4.63825 14.1983L2.0077 14.8884L2.70981 12.3236L2.54449 12.0607C1.84876 10.9541 1.48136 9.67509 1.48199 8.36188C1.48344 4.52988 4.60136 1.41228 8.43502 1.41228C10.2914 1.41289 12.0365 2.13674 13.3487 3.45046C14.6608 4.76418 15.3831 6.5104 15.3825 8.36754C15.3808 12.1998 12.2631 15.3177 8.43222 15.3177ZM12.2445 10.1124C12.0357 10.0078 11.0084 9.50247 10.8168 9.43265C10.6254 9.36291 10.486 9.32818 10.3468 9.53727C10.2075 9.74636 9.80711 10.217 9.68516 10.3564C9.56322 10.4959 9.44148 10.5134 9.23249 10.4087C9.02353 10.3042 8.35033 10.0835 7.55222 9.37166C6.93114 8.81763 6.51185 8.13343 6.3899 7.92437C6.26816 7.71506 6.38885 7.61289 6.48155 7.49793C6.70773 7.21707 6.93422 6.9226 7.00386 6.78325C7.07357 6.64376 7.03866 6.52174 6.98635 6.41719C6.93422 6.31264 6.51638 5.28422 6.34231 4.86575C6.17258 4.4585 6.00046 4.51348 5.87213 4.50713C5.75039 4.50104 5.61104 4.4998 5.47169 4.4998C5.33242 4.4998 5.10603 4.552 4.91447 4.76131C4.72299 4.9705 4.18331 5.47591 4.18331 6.50433C4.18331 7.53276 4.93198 8.52625 5.03642 8.6657C5.14083 8.80519 6.50979 10.9156 8.60567 11.8185C9.10416 12.036 9.49329 12.1644 9.79683 12.2607C10.2974 12.4197 10.7527 12.3973 11.1128 12.3435C11.5143 12.2835 12.3489 11.838 12.5231 11.35C12.6972 10.8619 12.6972 10.4436 12.6449 10.3564C12.5928 10.2693 12.4534 10.217 12.2445 10.1124Z" fill="#479D4E"/></svg>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    {% if section.blocks.size > 1 %}
+    <div class="hero-pagination" id="pagination-{{ section.id }}">
+      {% for block in section.blocks %}
+        <span class="dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" role="button" tabindex="0" aria-label="Go to slide {{ forloop.index }}"></span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sectionId = '{{ section.id }}';
+    const sliderWrapper = document.getElementById(`wrapper-${sectionId}`);
+    const dots = document.querySelectorAll(`#pagination-${sectionId} .dot`);
+    let currentIndex = 0;
+    const totalSlides = {{ section.blocks.size }};
+
+    function updateSlider(index) {
+      if(totalSlides <= 1) return;
+      sliderWrapper.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+      currentIndex = index;
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', function() {
+        const index = parseInt(this.getAttribute('data-index'));
+        updateSlider(index);
+      });
+    });
+
+    // Optional: Auto-sliding
+    /*
+    setInterval(() => {
+      let nextIndex = (currentIndex + 1) % totalSlides;
+      updateSlider(nextIndex);
+    }, 5000);
+    */
+  });
+</script>

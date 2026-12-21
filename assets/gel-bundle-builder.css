@@ -1,0 +1,840 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.bundle-builder {
+  display: flex;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.bundle-builder__left {
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+  position: sticky;
+  top: 20px;
+}
+
+.bundle-builder__right {
+  flex: 1.2;
+  min-width: 300px;
+}
+
+.bundle-gallery-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bundle-gallery__viewport {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.thumbnails-navigation-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+  width: 100%;
+  margin-top: 12px;
+  /* background-color: #F9F0EA; */
+  border-radius: 16px;
+  padding: 10px 8px;
+  box-sizing: border-box;
+}
+
+.nav-arrow-container {
+  flex-shrink: 0;
+}
+
+.bundle-gallery__main {
+  flex-grow: 1;
+  position: relative;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bundle-gallery__item { display: none; width: 100%; height: 100%; }
+.bundle-gallery__item.active { display: flex; }
+.bundle-gallery__item img { width: 100%; height: 100%; object-fit: cover; }
+
+.gallery-nav {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #F2E4DA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gallery-nav svg {
+  display: block;
+  fill: none;
+  stroke: currentcolor;
+  width: 50%;
+  height: auto;
+  color: #4D1A1A;
+}
+
+.gallery-nav:hover {
+  background: #e8d5c8;
+}
+
+.bundle-gallery__thumbnails {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  justify-content: flex-start;
+  scrollbar-width: none;
+  flex: 1;
+  padding: 0 8px;
+}
+
+.bundle-gallery__thumbnails::-webkit-scrollbar { display: none; }
+
+.bundle-gallery__thumb {
+  width: 75px;
+  height: 75px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.bundle-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.bundle-gallery__thumb.active { border: 2.5px solid #1A1A1A; }
+
+.bundle-rating-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  font-family: 'Barlow', sans-serif;
+}
+
+.bundle-rating__stars-pill {
+  background-color: #F8F1F1;
+  padding: 6px 16px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bundle-rating__stars-pill .stars-icon {
+  color: #4D1A1A;
+  font-size: 16px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.bundle-rating__text {
+  font-family: "ITCFranklinGothic LT Pro Md", sans-serif;
+  font-size: 16px;
+  color: #222222;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: normal;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.bundle-rating__text strong {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.bundle-product-title {
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+.bundle-product-title h1 {
+  font-family: "IvyPresto Headline", serif;
+  font-size: 36px;
+  color: #000000;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  text-transform: none;
+}
+
+.review-pill-container {
+  margin: 15px 0;
+  width: 100%;
+}
+
+.review-pill__content {
+  display: flex;
+  align-items: center;
+  background-color: #FDF9F9;
+  border: 1.5px solid #4D1A1A;
+  border-radius: 16px;
+  padding: 12px 18px;
+  gap: 15px;
+}
+
+.review-pill__avatar {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.review-pill__avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.review-pill__text-wrapper { flex-grow: 1; }
+
+.review-pill__comment {
+  font-family: "Red Hat Display", sans-serif;
+  font-size: 14px;
+  color: #000000;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.review-pill__author-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.author-name {
+  font-family: "Franklin Gothic Medium", sans-serif;
+  font-size: 13px;
+  color: #000000;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: none;
+  margin: 0;
+  display: inline-block;
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "ITCFranklinGothic LT Pro Md", sans-serif;
+  font-size: 13px;
+  color: #000000;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: normal;
+  margin: 0;
+}
+
+.bundle-social-proof { margin: 10px 0 20px 0; }
+
+.bundle-social-proof p {
+  font-family: "ITCFranklinGothic LT Pro Md", sans-serif;
+  font-size: 18px;
+  color: #61151C;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: normal;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.bundle-benefits-list {
+  gap: 6px;
+  display: flex;
+  row-gap: 6px;
+  position: relative;
+  min-width: auto;
+  align-self: stretch;
+  column-gap: 6px;
+  flex-basis: auto;
+  min-height: 1px;
+  align-items: flex-start;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.benefit-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+}
+
+.benefit-icon img { width: 100%; height: auto; }
+
+.benefit-text-content {
+  font-family: "ITCFranklinGothic LT Pro Bk", sans-serif;
+  font-size: 16px;
+  color: #000000;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+  margin: 10px 0;
+}
+
+.benefit-text-content strong,
+.benefit-text-content b {
+  font-family: "ITCFranklinGothic LT Pro Bk", sans-serif;
+  font-weight: 700;
+  color: #000000;
+}
+
+.bundle-promo-banner { margin: 15px 0 25px 0; width: 100%; }
+
+.promo-banner__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #FDF1F1;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.promo-icon { font-size: 20px; display: flex; align-items: center; }
+.promo-icon img { width: 22px; height: auto; }
+
+.promo-text {
+  font-family: "Red Hat Display", sans-serif;
+  font-size: 18px;
+  color: #591B1E;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.33;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bundle-selector-container { margin-top: 20px; }
+
+h3.bundle-selector__title {
+  font-family: "Red Hat Display", sans-serif;
+  font-size: 18px;
+  color: #591B1E;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.33;
+  letter-spacing: 0.05em;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  display: block;
+  text-align: left;
+}
+
+.bundle-options-list { display: flex; flex-direction: column; gap: 15px; }
+
+.bundle-option {
+  border: 1px solid #E5E5E5;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fff;
+  margin-bottom: 15px;
+}
+
+.bundle-option__body {
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bundle-option__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.bundle-option__header {
+  font-family: "IvyPresto Display", serif !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+  text-align: center;
+  padding: 8px 0;
+  display: flex;
+  justify-content: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bundle-option--1 .bundle-option__header {
+  background-color: #EED8B5 !important;
+  color: #4D1A1A !important;
+}
+
+.bundle-option--1.is-active { border: 2px solid #4D1A1A; }
+
+.bundle-option--1.is-active .bundle-option__header {
+  background-color: #4D1A1A !important;
+  color: #EBD3AB !important;
+}
+
+.bundle-option--2 .bundle-option__header {
+  background-color: #e9dada !important;
+  color: #61151C !important;
+}
+
+.bundle-option--2.is-active {
+  border: 2px solid #61151C;
+  transform: scale(1.01);
+}
+
+.bundle-option--2.is-active .bundle-option__header {
+  background-color: #61151C !important;
+  color: #FFFFFF !important;
+}
+
+.bundle-option--3.is-active { border: 2px solid #000; }
+
+.custom-radio-outer {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #4D1A1A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bundle-option.is-active .custom-radio-inner {
+  width: 10px;
+  height: 10px;
+  background-color: #4D1A1A;
+  border-radius: 50%;
+  display: block !important;
+}
+
+.bundle-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-direction: column;
+}
+
+.bundle-name {
+  font-family: "Red Hat Display", sans-serif !important;
+  font-size: 18px !important;
+  color: #000000 !important;
+  line-height: 1.18;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  display: inline-block;
+}
+
+.bundle-saving-tag {
+  font-family: "Red Hat Display", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  line-height: 1;
+}
+
+.bundle-option--1 .bundle-saving-tag {
+  background-color: #F8EDED !important;
+  color: #61151C !important;
+  border: none !important;
+}
+
+.bundle-option--2 .bundle-saving-tag {
+  background-color: #ffffff !important;
+  color: #61151C !important;
+  border: 1.5px solid #61151C !important;
+}
+
+.bundle-option--3 .bundle-saving-tag {
+  background: transparent !important;
+  border: none !important;
+  color: #707070 !important;
+  padding: 0 !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+}
+
+.bundle-option__right { text-align: right; }
+
+.bundle-old-price {
+  font-family: "Red Hat Display", sans-serif !important;
+  font-size: 16px !important;
+  color: #B6B6B6 !important;
+  text-decoration: line-through;
+  font-weight: 400 !important;
+  line-height: 1.18;
+  letter-spacing: normal;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.bundle-main-price {
+  font-family: "ITCFranklinGothic LT Pro Md", sans-serif !important;
+  font-size: 20px !important;
+  color: #591B1E !important;
+  font-weight: 500 !important;
+  line-height: 1.12;
+  letter-spacing: normal;
+  display: block;
+}
+
+.bundle-add-to-cart {
+  width: 100%;
+  background-color: #591B1E;
+  color: #FFFFFF !important;
+  font-family: "Harmonia Sans", sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 15px 0;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.bundle-add-to-cart span { font-size: 20px; line-height: 1; }
+
+.bundle-add-to-cart:hover {
+  background-color: #4D1A1A;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(89, 27, 30, 0.2);
+}
+
+.bundle-trust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #F9F7F2;
+  border-radius: 100px;
+  padding: 12px 25px;
+  margin-top: 20px;
+  gap: 15px;
+}
+
+.trust-bar__item { display: flex; align-items: center; gap: 10px; }
+
+.trust-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+.trust-icon img { width: 100%; height: auto; }
+
+.trust-bar__item p {
+  font-family: "ITCFranklinGothic LT Pro Bk", sans-serif !important;
+  font-size: 12px !important;
+  color: #000000 !important;
+  line-height: 1;
+  font-weight: 400 !important;
+  margin: 0;
+  align-items: center;
+}
+
+.trust-bar__item strong { font-weight: 700; }
+
+.trust-bar__divider { width: 1px; height: 20px; background-color: #ddd; }
+
+.bundle-includes-section { margin-top: 25px; }
+
+.includes-title {
+  font-family: "Franklin Gothic Medium", sans-serif !important;
+  font-size: 18px !important;
+  color: #3A3A3A !important;
+  font-weight: 500 !important;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.includes-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1.5px solid #FCEAEA;
+  border-radius: 15px;
+  padding: 15px;
+  background: #fff;
+}
+
+.includes-image { flex-shrink: 0; width: 100px; height: 100px; border-radius: 10px; overflow: hidden; }
+.includes-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.includes-list { display: flex; flex-direction: column; gap: 10px; }
+
+.include-row { display: flex; align-items: center; gap: 10px; }
+
+.include-icon { width: 20px; height: 20px; display: flex; align-items: center; }
+.include-icon img { width: 100%; }
+
+.include-text {
+  font-family: "ITCFranklinGothic LT Pro Bk", sans-serif !important;
+  font-size: 14px !important;
+  color: #1E1E1E !important;
+  font-weight: 600 !important;
+  line-height: 1.14;
+  letter-spacing: normal;
+  display: inline-block;
+  margin-left: 8px;
+}
+
+.bundle-accordions-wrapper { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+
+.bundle-accordion-item {
+  border: 1px solid #E5E5E5;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.bundle-accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #EDEDED;
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bundle-accordion-header span {
+  font-family: "ITCFranklinGothic LT Pro Md", sans-serif !important;
+  font-size: 18px !important;
+  color: #273439 !important;
+  font-weight: 500 !important;
+  line-height: 1.11;
+  letter-spacing: normal;
+  display: block;
+}
+
+.acc-arrow { transition: transform 0.3s ease; }
+.bundle-accordion-item.is-open .acc-arrow { transform: rotate(180deg); }
+.bundle-accordion-content { border-top: 1px solid transparent; }
+
+.acc-content-inner {
+  padding: 12px;
+  font-family: "ITCFranklinGothic LT Pro Bk", sans-serif !important;
+  font-size: 16px !important;
+  color: #000000 !important;
+  font-weight: 400 !important;
+  line-height: 1.68;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.bundle-accordion-item.is-open { border-color: #FCEAEA; }
+
+.bundle-accordion-item:nth-child(2) .acc-content-inner { padding: 20px; }
+.bundle-accordion-item:nth-child(2) .acc-content-inner ul { list-style: none; padding: 0; }
+
+.bundle-accordion-item:nth-child(2) .acc-content-inner li {
+  position: relative;
+  padding-left: 40px;
+  margin-bottom: 15px;
+  font-family: "ITCFranklinGothic LT Pro Bk", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.bundle-accordion-item:nth-child(2) .acc-content-inner li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  background-color: #C5D9E9;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+@media screen and (min-width: 992px) {
+  .bundle-gallery-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .bundle-builder__left {
+    flex: 1;
+    max-width: 600px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 40px;
+    height: fit-content;
+  }
+
+  .thumbnails-navigation-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+    margin-top: 12px;
+    /* background-color: #F9F0EA; */
+    border-radius: 16px;
+    padding: 10px 8px;
+    box-sizing: border-box;
+  }
+
+  .bundle-gallery__thumbnails {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    flex: 1;
+    padding: 0 8px;
+    scrollbar-width: none;
+  }
+
+  .bundle-gallery__thumb {
+    width: 75px;
+    height: 75px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .bundle-gallery__thumb.active { border: 2.5px solid #1A1A1A !important; }
+
+  .gallery-nav {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: #F2E4DA;
+    color: #4D1A1A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .gallery-nav:hover { background: #e8d5c8; }
+}
+
+@media (max-width: 991px) {
+  .bundle-builder { display: flex; flex-direction: column; padding: 20px 15px; gap: 0; }
+  .bundle-builder__right { display: contents; }
+  .bundle-rating-wrapper { order: 1; margin-bottom: 10px; justify-content: center; }
+  .bundle-product-title { order: 2; margin-bottom: 20px; text-align: center; }
+  .bundle-builder__left { order: 3; width: 100%; max-width: 100%; position: relative; top: 0; margin-bottom: 15px; }
+  .review-pill-container { order: 4; margin-top: 0; margin-bottom: 25px; }
+  .bundle-social-proof { order: 5; text-align: center; }
+  .bundle-benefits-list { order: 6; }
+  .bundle-promo-banner { order: 7; }
+  .bundle-selector-container { order: 8; }
+  .bundle-includes-section { order: 9; }
+  .bundle-accordions-wrapper { order: 10; }
+}
+
+@media (max-width: 600px) {
+  .bundle-builder { flex-direction: column; }
+  .bundle-trust-bar { border-radius: 15px; padding: 15px; }
+  .trust-bar__divider { display: none; }
+}
+
+@media (max-width: 480px) {
+  .bundle-gallery__thumbnails {
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 5px 10px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .bundle-gallery__thumbnails::-webkit-scrollbar { display: none; }
+
+  .bundle-gallery__thumb { width: 55px !important; height: 55px !important; flex: 0 0 auto; }
+
+  .bundle-rating__text { font-size: 14px; }
+  .promo-text { font-size: 14px; letter-spacing: 0.02em; }
+
+  .includes-box { text-align: center; gap: 15px; }
+  .include-row { justify-content: flex-start; }
+
+  .review-pill__content {
+    border: 1.5px solid #4D1A1A !important;
+    border-radius: 20px !important;
+    background-color: #FDF9F9 !important;
+    padding: 15px !important;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .review-pill__avatar { width: 70px !important; height: 70px !important; border-radius: 50%; border: 1px solid #eee; }
+
+  .review-pill__comment {
+    font-family: "Red Hat Display", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #000;
+    margin-bottom: 8px !important;
+    text-align: left;
+  }
+
+  .bundle-social-proof { margin: 0; }
+  .bundle-social-proof p { text-align: left; }
+  .benefit-text-content { font-size: 14px; }
+  .bundle-selector-container { margin: 0; }
+  h3.bundle-selector__title { margin-bottom: 10px; margin-top: 0; }
+  .bundle-option { margin: 0; }
+  .bundle-add-to-cart { margin-top: 16px; }
+  .bundle-name { font-size: 16px !important; }
+  .thumbnails-navigation-wrapper { gap: 10px; }
+}
